@@ -297,6 +297,10 @@
   const keys = {};
   const touchMove = { x: 0, y: 0, active: false };
   const touchAim = { x: 1, y: 0, active: false, lx: 1, ly: 0 };
+  const CTL = { size: 1, op: 1, lh: false, vib: true, auto: true, float: true, assist: true };
+  let assistTarget = null;
+  try { Object.assign(CTL, JSON.parse(localStorage.getItem('ricochet-controls-v1') || '{}')); } catch (e) {}
+  function ctlBuzz(ms) { try { if (CTL.vib && navigator.vibrate && document.body.classList.contains('touch')) navigator.vibrate(ms); } catch (e) {} }
   const mouse = { on: false, wx: 200, wy: 200 };
   let padButtons = [];
   let frameDts = [];
@@ -603,6 +607,7 @@
     return Math.abs(d) < e.shieldArc;
   }
   function killEnemy(e, bounced) {
+    ctlBuzz(14);
     if (e.dead) return;
     e.dead = true;
     const big = e.kind === 'boss';
@@ -622,6 +627,7 @@
   }
   function hurtPlayer() {
     if (player.inv > 0 || mode !== 'play') return;
+    ctlBuzz(30);
     player.inv = 1.35;
     lives -= 1;
     shake = 0.22;
@@ -880,7 +886,7 @@
         + '<button class="ghost" id="btnMuteCard" type="button"></button>';
     } else if (kind === 'how') {
       html = '<h1><span>BRIEFING</span>HOW TO PLAY</h1>'
-        + '<p>Move with the left stick, WASD, or the arrows. Aim with the right stick or the mouse. The dashed line shows the bounce. FIRE, Space, or letting go of the aim stick shoots. Your special starts as a MINE, then becomes DASH, PULSE, and EMP. A gamepad works the same way. Clear every rider on the range.</p>'
+        + '<p>Move with the left stick, WASD, or the arrows. Aim with the right stick or the mouse. The dashed line shows the bounce. FIRE, Space, or letting go of the aim stick shoots. Your special starts as a MINE, then becomes DASH, PULSE, and EMP. A gamepad works the same way. On a phone, each stick pops up where your thumb lands, and a light aim assist nudges a straight shot onto a rider in line (both can be switched off in the gear menu). Clear every rider on the range.</p>'
         + btn('BACK', function () { showOverlay('title'); });
     } else if (kind === 'stages') {
       menu.cols = document.body.classList.contains('land') ? 4 : 3;
@@ -1306,13 +1312,32 @@
       buttons: pad.buttons || [],
     } : null;
   }
+  function aimAssist(a) {
+    assistTarget = null;
+    if (!CTL.assist || !touchOn()) return a;
+    let best = null, bestD = 0.2;
+    const fl = hoverNow();
+    for (let i = 0; i < enemies.length; i++) {
+      const e = enemies[i];
+      if (e.dead) continue;
+      const dx = e.x - player.x, dy = e.y - player.y, dist = Math.hypot(dx, dy);
+      if (dist > 900 || dist < 1) continue;
+      const d = Math.atan2(Math.sin(Math.atan2(dy, dx) - a), Math.cos(Math.atan2(dy, dx) - a));
+      const score = Math.abs(d) + dist / 6400;
+      if (score < bestD && hasLOS(player.x, player.y, e.x, e.y, fl)) { bestD = score; best = { e: e, d: d }; }
+    }
+    if (!best) return a;
+    assistTarget = best.e;
+    return a + best.d * 0.7;
+  }
   function applyAim() {
+    assistTarget = null;
     if (aimLock != null) { player.aim = aimLock; return; }
-    if (touchAim.active) { player.aim = Math.atan2(touchAim.y, touchAim.x); return; }
+    if (touchAim.active) { player.aim = aimAssist(Math.atan2(touchAim.y, touchAim.x)); return; }
     const pad = readPad();
     if (pad && Math.hypot(pad.rx, pad.ry) > 0.35) { player.aim = Math.atan2(pad.ry, pad.rx); return; }
     if (!touchOn() && mouse.on) { player.aim = Math.atan2(mouse.wy - player.y, mouse.wx - player.x); return; }
-    if (touchAim.lx || touchAim.ly) player.aim = Math.atan2(touchAim.ly, touchAim.lx);
+    if (touchAim.lx || touchAim.ly) { const a = Math.atan2(touchAim.ly, touchAim.lx); player.aim = touchAim.rel ? aimAssist(a) : a; }
   }
   function pollEdges() {
     const pad = readPad();
@@ -1372,8 +1397,10 @@
     player.inv = Math.max(0, player.inv - dt);
     player.fireCd = Math.max(0, player.fireCd - dt);
     player.specialCd = Math.max(0, player.specialCd - dt);
+    if (CTL.auto && touchAim.active && Math.hypot(touchAim.x, touchAim.y) > 0.55) tryFire();
     if (queueFire || keys.Space) tryFire();
     queueFire = false;
+    touchAim.rel = false;
     if (queueSpecial) { queueSpecial = false; trySpecial(); }
     if ((keys.ShiftLeft || keys.ShiftRight || keys.KeyE) && player.specialCd <= 0 && !queueSpecial) {
       /* edge comes from keydown */
@@ -1898,6 +1925,13 @@
       ctx.arc(player.x, player.y, player.r + 10, 0, Math.PI * 2);
       ctx.stroke();
     }
+    if (assistTarget && !assistTarget.dead && mode === 'play') {
+      ctx.strokeStyle = 'rgba(255, 224, 138, .75)';
+      ctx.lineWidth = 2 / camScale;
+      ctx.beginPath();
+      ctx.arc(assistTarget.x, assistTarget.y, assistTarget.r + 9, 0, Math.PI * 2);
+      ctx.stroke();
+    }
     if (mode === 'play' || mode === 'pause' || mode === 'brief' || mode === 'title') {
       const pts = previewPts();
       ctx.strokeStyle = 'rgba(255,255,255,.9)';
@@ -1959,14 +1993,30 @@
   function placeKnob(knob, px, py) {
     knob.style.transform = 'translate(calc(-50% + ' + px + 'px), calc(-50% + ' + py + 'px))';
   }
+  function floatTo(el, cx, cy) {
+    el.style.translate = '0px 0px';
+    const zone = el.parentElement.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    const hw = r.width / 2, hh = r.height / 2;
+    const m = 4 + r.width * 0.04;
+    const x = Math.max(zone.left + hw + m, Math.min(zone.right - hw - m, cx));
+    const y = Math.max(zone.top + hh + m, Math.min(zone.bottom - hh - m, cy));
+    el.style.translate = Math.round(x - (r.left + hw)) + 'px ' + Math.round(y - (r.top + hh)) + 'px';
+  }
   function bindStick(el, knob, kind) {
     let id = null;
     let moved = 0;
+    const zone = el.parentElement;
     function down(e) {
-      if (id != null) return;
+      if (id != null || !touchOn()) return;
+      if (e.target.closest('button')) return;
+      const onStick = !!e.target.closest('.stick');
+      if (!CTL.float && !onStick) return;
       id = e.pointerId;
-      try { el.setPointerCapture(e.pointerId); } catch (err) {}
+      try { zone.setPointerCapture(e.pointerId); } catch (err) {}
       moved = 0;
+      if (CTL.float) floatTo(el, e.clientX, e.clientY);
+      el.classList.add('on');
       move(e);
       e.preventDefault();
     }
@@ -1986,6 +2036,8 @@
       const v = stickVec(el, e.clientX, e.clientY);
       id = null;
       placeKnob(knob, 0, 0);
+      el.classList.remove('on');
+      el.style.translate = '';
       if (kind === 'move') { touchMove.active = false; touchMove.x = 0; touchMove.y = 0; }
       else {
         touchAim.active = false;
@@ -1993,10 +2045,10 @@
         queueFire = true;
       }
     }
-    el.addEventListener('pointerdown', down);
-    el.addEventListener('pointermove', move);
-    el.addEventListener('pointerup', up);
-    el.addEventListener('pointercancel', up);
+    zone.addEventListener('pointerdown', down);
+    zone.addEventListener('pointermove', move);
+    zone.addEventListener('pointerup', up);
+    zone.addEventListener('pointercancel', up);
   }
 
   function findKillAngle() {
@@ -2078,6 +2130,38 @@
     else menuBack();
   });
   btnMute.addEventListener('pointerdown', function (e) { e.preventDefault(); unlockAudio(); setMute(!save.mute); });
+  /* phone controls: settings, vibration, app-switch pause */
+  function ctlPaint() {
+    const b = document.body;
+    b.style.setProperty('--rk', String(CTL.size));
+    b.style.setProperty('--ro', String(CTL.op));
+    b.classList.toggle('lh', !!CTL.lh);
+    const p = document.getElementById('ctlPanel');
+    if (p) p.querySelectorAll('[data-k]').forEach(function (x) { x.classList.toggle('sel', String(CTL[x.dataset.k]) === x.dataset.v); });
+  }
+  function ctlSave() { try { localStorage.setItem('ricochet-controls-v1', JSON.stringify(CTL)); } catch (e) {} }
+  const btnCtl = document.getElementById('btnCtl');
+  const ctlPanel = document.getElementById('ctlPanel');
+  if (btnCtl && ctlPanel) {
+    btnCtl.addEventListener('pointerdown', function (e) {
+      e.preventDefault(); unlockAudio();
+      if (mode === 'play') togglePause();
+      ctlPanel.classList.add('show'); ctlPaint();
+    });
+    ctlPanel.addEventListener('pointerdown', function (e) {
+      e.preventDefault(); e.stopPropagation();
+      const t = e.target.closest('[data-k],[data-close]');
+      if (!t) return;
+      if (t.dataset.close != null) { ctlPanel.classList.remove('show'); return; }
+      const k = t.dataset.k, v = t.dataset.v;
+      CTL[k] = (v === 'true') ? true : (v === 'false') ? false : Number(v);
+      ctlSave(); ctlPaint(); ctlBuzz(10);
+    });
+  }
+  ctlPaint();
+  function ctlAway() { if (mode === 'play') togglePause(); }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) ctlAway(); });
+  window.addEventListener('pagehide', ctlAway);
   bindStick(stickL, knobL, 'move');
   bindStick(stickR, knobR, 'aim');
   window.addEventListener('resize', function () { layoutMode(); if (menu.kind === 'stages' && overlay.classList.contains('show')) showOverlay('stages'); });
@@ -2136,6 +2220,12 @@
     setAimAngle: function (a) { aimLock = a; player.aim = a; },
     clearAim: function () { aimLock = null; },
     fire: function () { queueFire = true; },
+    controls: function () { return Object.assign({}, CTL); },
+    setControl: function (k, v) { CTL[k] = v; },
+    cool: function () { return player.specialCd; },
+    assist: function () { return assistTarget ? { x: assistTarget.x, y: assistTarget.y } : null; },
+    aim: function () { return player.aim; },
+    shots: function () { return shots.filter(function (s) { return s.owner === 'player'; }).length; },
     special: function () { queueSpecial = true; },
     confirm: function () { menuConfirm(); },
     startStage: function (n) {
