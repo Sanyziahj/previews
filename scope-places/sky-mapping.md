@@ -67,4 +67,5 @@ Previews only. Sky recoloured with the approved test 4 method (sky mask + gentle
 - p112: Side view: SR triangle turned upright (hero triangles were already upright)
 - p113: No SR triangle found on this craft, nothing to fix
 - p114: SR triangles already upright in hero and side view, nothing to fix
+- Updated in the t767u rebuild: p110 and p112 triangles redrawn upright, p97/p117 leftovers cleaned. Sheets in sky-rollout/ show the final art.
 - Space boards keep their inverted SR triangle (none touched).
