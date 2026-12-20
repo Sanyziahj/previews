@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="robots" content="noindex">
+<html lang="en"><head>
+<meta name="robots" content="noindex"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Space Riders: Star Squadron</title><link rel="icon" href="data:,">
 <meta name="description" content="Space Riders: Star Squadron - a free retro rail shooter browser game. Fly with Rusty, CPT Buck Blue or Commander Kal through the Meteor Field, over Mars and into deep space to take down 029.">
-<meta property="og:url" content="https://sanyziahj.github.io/previews/star-squadron/"><meta property="og:type" content="website">
+<meta property="og:url" content="https://sanyziahj.github.io/star-squadron/"><meta property="og:type" content="website">
 <meta property="og:title" content="Space Riders: Star Squadron">
 <meta property="og:description" content="Pick your pilot: Rusty, CPT Buck Blue or Commander Kal. Barrel roll, blast and fire seeking missiles through the Meteor Field, over Mars and Outer Space, beat 029 and unlock the victory poster. Free, no wallet or sign-in needed.">
 <meta property="og:image" content="https://sanyziahj.github.io/star-squadron/preview.png">
@@ -240,4 +240,47 @@ function st(){var s=R.dataset.srs||"",play=s==="play"||s==="intro";R.classList.t
 st();new MutationObserver(st).observe(R,{attributes:true,attributeFilter:["data-srs"]});
 })();
 </script>
+
+<style id="ssq-layout-v2">
+@media (pointer:coarse) and (orientation:portrait){
+  html.srml #wrap{
+    justify-content:space-between!important;
+    padding-top:max(12px,env(safe-area-inset-top,0px))!important;
+    box-sizing:border-box!important;
+  }
+  html.srml #srml-scr{margin-top:auto!important;margin-bottom:auto!important}
+  html.srml #srml-menu{gap:8px!important}
+  html.srml #srml-menu .srml-b{min-height:46px!important}
+}
+@media (pointer:coarse) and (orientation:landscape){
+  /* Move AUTO ON/OFF to top-right (above action buttons) so left stack stays <=3 buttons and clears #stick */
+  html.srml #srml-menu #ssq-auto{
+    position:fixed!important;
+    top:max(6px,env(safe-area-inset-top,0px),var(--srml-inset-t,0px))!important;
+    right:calc(8px + max(0px,env(safe-area-inset-right,0px),var(--srml-inset-r,0px)))!important;
+    left:auto!important;
+    width:68px!important;
+    min-width:64px!important;
+    height:44px!important;
+    font-size:10px!important;
+    z-index:8!important;
+  }
+  html.srml #srml-menu .srml-b,
+  html.srml.ssq-play #srml-menu .srml-b{
+    height:44px!important;
+    min-height:44px!important;
+    font-size:12px!important;
+  }
+  html.srml #stick{
+    width:min(112px,calc(100dvh - 166px))!important;
+    height:min(112px,calc(100dvh - 166px))!important;
+  }
+  @media (max-height:330px){
+    html.srml #srml-act{gap:4px!important}
+    html.srml #srml-act .srml-b{height:44px!important}
+    html.srml #srml-act [data-b=roll],html.srml #srml-act [data-b=fire]{height:48px!important;border-radius:24px!important}
+  }
+}
+</style>
+
 </body></html>

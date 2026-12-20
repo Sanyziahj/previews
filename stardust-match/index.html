@@ -1,14 +1,28 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
 <meta name="robots" content="noindex">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#14062b">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" href="data:,">
-<title>Space Riders: Stardust Match (preview)</title>
+<title>Space Riders: Stardust Match</title>
+<meta name="description" content="Swipe, match and burst the Space Riders into stardust. A bright, free match-3 for phones.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Space Riders">
+<meta property="og:title" content="Space Riders: Stardust Match">
+<meta property="og:description" content="Swipe, match and burst the Space Riders into stardust. A bright, free match-3 for phones.">
+<meta property="og:url" content="https://sanyziahj.github.io/stardust-match/">
+<meta property="og:image" content="https://sanyziahj.github.io/stardust-match/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stardust Match logo with Red Sheriff, Drill Sergeant, Santt, Spike and Eyereenia">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Space Riders: Stardust Match">
+<meta name="twitter:description" content="Swipe, match and burst the Space Riders into stardust. A bright, free match-3 for phones.">
+<meta name="twitter:image" content="https://sanyziahj.github.io/stardust-match/og-image.png">
 <style>
 :root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
 html,body{margin:0;height:100%;overflow:hidden;background:#14062b;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
@@ -46,7 +60,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#14062b;touch-action:n
 <canvas id="game"></canvas><div id="safe"></div>
 <button class="hb" id="bPause" aria-label="Pause"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg></button>
 <button class="hb" id="bMute" aria-label="Sound"><svg viewBox="0 0 24 24" id="muteIco"></svg></button>
-<div class="ov" id="title"><div class="card"><canvas id="logo" width="840" height="560"></canvas><div class="btns"><div class="sub" id="tSub"></div><button class="btn" id="tPlay">PLAY</button><button class="btn alt" id="tHow">HOW TO PLAY</button><button class="btn dim" id="tSound">SOUND: ON</button><div class="tiny">Preview build</div></div></div></div>
+<div class="ov" id="title"><div class="card"><canvas id="logo" width="840" height="560"></canvas><div class="btns"><div class="sub" id="tSub"></div><button class="btn" id="tPlay">PLAY</button><button class="btn alt" id="tHow">HOW TO PLAY</button><button class="btn dim" id="tSound">SOUND: ON</button></div></div></div>
 <div class="ov" id="how"><div class="card"><h2>HOW TO PLAY</h2><p>Swipe a rider into a neighbor to swap. Line up 3 or more of the same rider and they burst into stardust.</p><p>Match 4 for a Comet that clears a line. Match an L or T for a Nova blast. Match 5 for a Stardust Orb: swap it with any rider to clear every one of them.</p><p>Hit the score and collect goal before your moves run out.</p><button class="btn" id="hOk">GOT IT</button></div></div>
 <div class="ov" id="pause"><div class="card"><h2>PAUSED</h2><button class="btn" id="pResume">RESUME</button><button class="btn alt" id="pRestart">RESTART LEVEL</button><button class="btn dim" id="pSound">SOUND: ON</button><button class="btn dim" id="pMenu">MAIN MENU</button></div></div>
 <div class="ov" id="win"><div class="card"><h2>LEVEL CLEAR!</h2><div class="stars" id="wStars"></div><p id="wTxt"></p><button class="btn" id="wNext">NEXT LEVEL</button><button class="btn dim" id="wMenu">MAIN MENU</button></div></div>
@@ -443,5 +457,11 @@ window.__SD={G:G,L:L,save:function(){return JSON.parse(JSON.stringify(save))},fp
  setGrid:function(rows){for(var r=0;r<N;r++)for(var c=0;c<N;c++){var v=rows[r][c];var tl=mk(v<0?-1:v,v<0?4:0);tl.rx=c;tl.ry=r;G.grid[r][c]=tl;}}};
 })();
 </script>
+
+<style id="sm-layout-v2">
+.ov .card{max-height:90dvh!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;box-sizing:border-box!important}
+.ov .btn{min-height:44px!important}@media (orientation:landscape) and (max-height:360px){.ov .card{padding:10px 14px!important}.ov .card h2{font-size:18px!important;margin:0 0 4px!important}.ov .card p{font-size:12px!important;line-height:1.25!important;margin:2px 0 6px!important}}@media (orientation:landscape) and (max-height:360px){.ov .card{padding:10px 14px!important}.ov .card h2{font-size:18px!important;margin:0 0 4px!important}.ov .card p{font-size:12px!important;line-height:1.25!important;margin:2px 0 6px!important}}
+</style>
+
 </body>
 </html>

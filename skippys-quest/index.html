@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8">
+<html lang="en"><head>
+<meta name="robots" content="noindex"><meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>window.__SQ_BUILD="b50";if(/github\.io$/.test(location.hostname)&&!/[?&]v=b50(?:&|$)/.test(location.search)){var u=new URL(location.href);u.searchParams.set("v","b50");location.replace(u.href);}</script>
+<script>window.__SQ_BUILD="b47";if(/github\.io$/.test(location.hostname)&&!/[?&]v=b47(?:&|$)/.test(location.search)){var u=new URL(location.href);u.searchParams.set("v","b47");location.replace(u.href);}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Space Riders: Skippy's Quest - Chapters 1-9 (Complete)</title><link rel="icon" href="data:,">
 <meta name="description" content="Space Riders: Skippy's Quest - a free 16-bit top-down action adventure browser game. The Red King is missing. Ride with ROS through the Sand Dungeon, take Cash's portals to the Seaport and Ramshackle the Viking, win Ronin's flaming sword, beat the house at the Andromeda Casino and stop the Overlord on the Moon, survive the meteor shower with Blaze and earn your space board at the Crossroad and cross the mirror into the Dark World, then storm Fright's castle and bring the Red King home. Chapters 1-9 (Complete) out now.">
@@ -806,7 +807,17 @@ canvas{display:block;width:100%;aspect-ratio:320/224;image-rendering:pixelated;i
         realm: "desert",
         music: "home",
         chests: [{ id: "c_home", x: 17, y: 3, item: "coins", n: 10 }],
-        npcs: [],
+        npcs: [
+          {
+            id: "spike",
+            x: 13,
+            y: 5,
+            dir: 2,
+            talk: "spike_dl_talk",
+            show: "ch9_done",
+            hide: "dl_left",
+          },
+        ],
         warps: [
           { x: 9, y: 11, w: 2, h: 1, to: "desert", tx: 5.5, ty: 7.4, dir: 0 },
         ],
@@ -822,13 +833,6 @@ canvas{display:block;width:100%;aspect-ratio:320/224;image-rendering:pixelated;i
             y: 8,
             text: "THE DOOR FACES THE PIONEER POUR. CASH'S COURT IS DOWNSTAIRS OF IT.",
             kind: "sign",
-          },
-          {
-            x: 15,
-            y: 2,
-            text: "GET SOME REST?",
-            kind: "none",
-            script: "home_rest_ask",
           },
         ],
         onEnter: "home_wake",
@@ -974,9 +978,6 @@ canvas{display:block;width:100%;aspect-ratio:320/224;image-rendering:pixelated;i
           { id: "kal", x: 6, y: 7, dir: 2, talk: "kal_talk" },
           { id: "shadow", x: 12, y: 7, dir: 3, talk: "shadow_talk" },
           { id: "draco", x: 15, y: 7, dir: 2, talk: "draco_talk" },
-          { id: "ros_seat", look: "ros", x: 11, y: 5, dir: 2, talk: "ros_ronin_offer", show: "dl_ronin", hide: "tale_ronin" },
-          { id: "santt_pour", look: "santt", x: 6, y: 5, dir: 3, talk: "santt_pour", show: "dl_ronin", hide: "tale_ronin" },
-          { id: "ronin_back", look: "ronin", x: 8, y: 8, dir: 3, talk: "rn_after", show: "tale_ronin" },
           { id: "x_pirate", x: 2, y: 4.2, dir: 1, talk: "x_pirate" },
           { id: "x_sombrero", x: 17.5, y: 9, dir: 2, talk: "x_sombrero" },
           { id: "x_wizard", x: 13.5, y: 9.5, dir: 0, talk: "x_wizard" },
@@ -2249,23 +2250,6 @@ canvas{display:block;width:100%;aspect-ratio:320/224;image-rendering:pixelated;i
       cheek: "#f7a8d8",
       brows: !1,
       extra: "jet patches",
-    },
-    fire: {
-      name: "THE FIRE",
-      head: ["#ff9a3d", "#ffe066", "#d8323a"],
-      suit: "#ff9a3d",
-      suit2: "#ffe066",
-      gloves: "#fff6c0",
-      boots: "#d8323a",
-      hat: "none",
-      hatC: "",
-      hatC2: "",
-      eyes: "oval",
-      eyeC: "#fff6c0",
-      mouth: "line",
-      cheek: "#f7a8d8",
-      brows: !1,
-      extra: "jet",
     },
     spark: {
       name: "SPARK",
@@ -5136,40 +5120,13 @@ canvas{display:block;width:100%;aspect-ratio:320/224;image-rendering:pixelated;i
     ],
   });
   Object.assign(oa, {
-    home_rest_ask: [{ t: "choice", a: "home_rest" }],
-    home_rest_no: [],
-    home_rest_yes: [
-      { t: "fn", f: "bedSit" },
+    spike_dl_call: [
+      { t: "flag", f: "dl_called" },
+      h("spike", "SKIPPY, HURRY, RETURN TO DREAMLAND."),
       { t: "fade", m: "white" },
-      { t: "fn", f: "armDream" },
+      { t: "flag", f: "dl_arrive_said" },
       { t: "fn", f: "toDreamland" },
       { t: "fade", m: "in" },
-      { t: "flag", f: "dl_arrive_said" },
-      h("spike", "SKIPPY, HURRY, RETURN TO DREAMLAND."),
-      h(
-        "skippy",
-        "RED ELECTRICITY BELTS. ENEMIES EVERYWHERE. THE OVERLORD HAS TAKEN DREAMLAND.",
-      ),
-      h(
-        "spike",
-        "HE IS DOWNLOADING FRIGHT THROUGH THE NIGHTMARE REALM. HE MEANS TO BRING FRIGHT BACK.",
-      ),
-      h("skippy", "THE THRONE IS SEALED. WE LOOK FOR ANOTHER ROOM."),
-    ],
-    spike_dl_arrive: [
-      h("spike", "SKIPPY, HURRY, RETURN TO DREAMLAND."),
-      h(
-        "skippy",
-        "RED ELECTRICITY BELTS. ENEMIES EVERYWHERE. THE OVERLORD HAS TAKEN DREAMLAND.",
-      ),
-      h(
-        "spike",
-        "HE IS DOWNLOADING FRIGHT THROUGH THE NIGHTMARE REALM. HE MEANS TO BRING FRIGHT BACK.",
-      ),
-      h("skippy", "THE THRONE IS SEALED. WE LOOK FOR ANOTHER ROOM."),
-    ],
-    spike_dl_call: [
-      h("spike", "SKIPPY, HURRY, RETURN TO DREAMLAND."),
       h(
         "skippy",
         "RED ELECTRICITY BELTS. ENEMIES EVERYWHERE. THE OVERLORD HAS TAKEN DREAMLAND.",
@@ -6045,8 +6002,8 @@ canvas{display:block;width:100%;aspect-ratio:320/224;image-rendering:pixelated;i
         "#..R..................RR...#",
         "#..R.......................#",
         "#..RRRRRR......RRRR........#",
-        "#..........................#",
-        "#..........................#",
+        "#...........................",
+        "#...........................",
         "#..........................#",
         "############################",
       ],
@@ -9509,475 +9466,12 @@ canvas{display:block;width:100%;aspect-ratio:320/224;image-rendering:pixelated;i
     ],
   });
 
-  Object.assign(Ea, {
-    fireball: {
-      name: "FIRE ARC",
-      desc: "AT FULL LIFE, THE SWORD THROWS A FIRE ARC.",
-      jingle: "item",
-    },
-    smoke: {
-      name: "SMOKE",
-      desc: "WHERE THERE IS SMOKE, THERE IS FIRE.",
-      jingle: "item",
-    },
-  });
-  Object.assign(Ka, {
-    rnsh: { name: "SHADOW TRIAL", cols: 3, rows: 2 },
-    rnka: { name: "RESTRICTED WING", cols: 3, rows: 2 },
-    rnk: { name: "SEAL VAULT", cols: 2, rows: 1 },
-  });
-  Object.assign(Se, {
-    rnshadow: {
-      name: "SHADOW",
-      sub: "A TRIAL. HE KEEPS HIS OATH TO SANTT.",
-      flag: "boss_shadow",
-      shard: "smoke",
-      shardFlag: "smoke_got",
-      contFlag: "rn_nocont",
-      down: "rn_shadow_down",
-      get: "rn_shadow_down",
-      shardAt: [],
-      contAt: [],
-      upload: !1,
-    },
-    rnkal: {
-      name: "COMMANDER KAL",
-      sub: "ROBOT ARMOR. HE GUARDS THE SEAL.",
-      flag: "boss_kal",
-      shard: "key",
-      shardFlag: "rn_key_got",
-      contFlag: "rn_nocont",
-      down: "rn_kal_down",
-      get: "rn_kal_down",
-      shardAt: [],
-      contAt: [],
-      upload: !1,
-    },
-  });
-  Object.assign(Ie, {
-    rn_pour: {
-      id: "rn_pour",
-      name: "PIONEER POUR",
-      theme: "wood",
-      realm: "desert",
-      music: "saloon",
-      peace: !0,
-      npcs: [
-        { id: "skippy", x: 5, y: 6, dir: 3, talk: "rn_skippy" },
-        { id: "ros", x: 13, y: 6, dir: 2, talk: "rn_ros" },
-      ],
-      signs: [{ x: 6, y: 8, text: "EAST DOOR. THE SUPERNOVA. ROS STAYS.", kind: "sign" }],
-      warps: [{ x: 17, y: 6, w: 1, h: 2, to: "rn_club", tx: 2, ty: 6, dir: 3 }],
-      onEnter: "rn_open",
-    },
-    rn_club: {
-      id: "rn_club",
-      name: "SUPERNOVA CLUB",
-      theme: "club",
-      realm: "desert",
-      music: "club",
-      peace: !0,
-      npcs: [{ id: "deejay", x: 14, y: 4.8, dir: 0, talk: "rn_deejay" }],
-      props: [
-        { k: "booth", x: 14, y: 3.2 },
-        { k: "speaker", x: 11.2, y: 3.6 },
-        { k: "speaker", x: 16.6, y: 3.6 },
-      ],
-      signs: [{ x: 8, y: 9, text: "SUPERNOVA. NEUTRAL GROUND. DEEJAY HAS THE BOOTH. NO GUNS ON THIS FLOOR.", kind: "sign" }],
-      warps: [{ x: 0, y: 6, w: 1, h: 2, to: "rn_pour", tx: 15, ty: 6, dir: 2 }],
-    },
-    rn_torch: {
-      id: "rn_torch",
-      name: "WHERE FIRE WAS BORN",
-      theme: "dream",
-      realm: "void",
-      music: "dream",
-      npcs: [],
-      props: [{ k: "gtorch", x: 9, y: 5 }],
-      signs: [{ x: 5, y: 8, text: "THE FIRE SPEAKS. GATHER THE FLAMES. EAST IS THE TRIAL.", kind: "sign" }],
-      warps: [{ x: 17, y: 6, w: 1, h: 2, to: "rn_s1", tx: 2, ty: 6, dir: 3 }],
-      onEnter: "rn_torch_talk",
-    },
-    rn_s1: {
-      id: "rn_s1",
-      name: "SMOKE ROAD",
-      theme: "dungeon",
-      realm: "void",
-      music: "dungeon",
-      dungeon: "rnsh",
-      room: [0, 0],
-      enemies: [{ k: "vov", x: 8, y: 5, v: 1 }, { k: "vov", x: 12, y: 8, v: 2 }, { k: "crawler", x: 6, y: 8 }],
-      props: [{ k: "brazier", x: 4, y: 3 }, { k: "brazier", x: 14, y: 9 }],
-      signs: [{ x: 6, y: 4, text: "UNSEEN REALM. NORTH HOLDS THE TRIAL KEY. THE BOSS DOOR IS EAST, THEN EAST. THEY ARE NOT THE SAME ROOM.", kind: "sign" }],
-      warps: [
-        { x: 0, y: 6, w: 1, h: 2, to: "rn_torch", tx: 15, ty: 6, dir: 2 },
-        { x: 8, y: 0, w: 2, h: 1, to: "rn_skey", tx: 8, ty: 9, dir: 1 },
-        { x: 17, y: 6, w: 1, h: 2, to: "rn_s2", tx: 2, ty: 6, dir: 3 },
-      ],
-    },
-    rn_skey: {
-      id: "rn_skey",
-      name: "SMOKE CACHE",
-      theme: "dungeon",
-      realm: "void",
-      music: "dungeon",
-      dungeon: "rnsh",
-      room: [0, 1],
-      enemies: [{ k: "crawler", x: 12, y: 6 }],
-      chests: [{ id: "rn_smoke_key", x: 4, y: 3, item: "key", n: 1 }],
-      props: [{ k: "brazier", x: 14, y: 4 }],
-      signs: [{ x: 8, y: 6, text: "THE KEY IS IN THIS CACHE. THE DOOR IT OPENS IS NOT IN THIS ROOM.", kind: "sign" }],
-      warps: [{ x: 8, y: 11, w: 2, h: 1, to: "rn_s1", tx: 8, ty: 2, dir: 0 }],
-    },
-    rn_s2: {
-      id: "rn_s2",
-      name: "SMOKE GATE",
-      theme: "dungeon",
-      realm: "void",
-      music: "dungeon",
-      dungeon: "rnsh",
-      room: [1, 0],
-      locks: { D: { flag: "door_rnshadow", key: "small" } },
-      enemies: [{ k: "vov", x: 6, y: 4, v: 0 }, { k: "vov", x: 8, y: 8, v: 3 }],
-      props: [{ k: "brazier", x: 4, y: 8 }, { k: "brazier", x: 13, y: 3 }],
-      signs: [{ x: 5, y: 6, text: "LOCKED. THE KEY IS BACK WEST, THEN NORTH. SHADOW WAITS PAST THIS DOOR.", kind: "sign" }],
-      warps: [
-        { x: 0, y: 6, w: 1, h: 2, to: "rn_s1", tx: 15, ty: 6, dir: 2 },
-        { x: 8, y: 0, w: 2, h: 1, to: "rn_shadow", tx: 8, ty: 9, dir: 1 },
-      ],
-    },
-    rn_shadow: {
-      id: "rn_shadow",
-      name: "SHADOW'S ROOM",
-      theme: "dungeon",
-      realm: "void",
-      music: "boss",
-      dungeon: "rnsh",
-      room: [2, 0],
-      boss: "rnshadow",
-      props: [{ k: "brazier", x: 3, y: 3 }, { k: "brazier", x: 15, y: 3 }, { k: "brazier", x: 9, y: 8 }],
-      signs: [{ x: 5, y: 8, text: "A SPAR. HE WEARS BLACK AND A PLAIN KATANA. THE SMOKE IS THE PRIZE.", kind: "sign" }],
-      warps: [{ x: 8, y: 11, w: 2, h: 1, to: "rn_s2", tx: 8, ty: 2, dir: 0 }],
-      onEnter: "rn_shadow_meet",
-    },
-    rn_ac: {
-      id: "rn_ac",
-      name: "SPACE RIDER ACADEMY",
-      theme: "station",
-      realm: "void",
-      music: "station",
-      npcs: [{ id: "kal", x: 10, y: 5, dir: 0, talk: "rn_kal_warn" }],
-      props: [{ k: "brazier", x: 4, y: 4 }, { k: "brazier", x: 15, y: 8 }],
-      signs: [{ x: 6, y: 8, text: "EAST IS KAL'S VAULT. NORTH IS THE SEAL DOOR. THE KEY IS NOT BY THAT DOOR.", kind: "sign" }],
-      warps: [
-        { x: 9, y: 0, w: 2, h: 1, to: "rn_sealdoor", tx: 8, ty: 9, dir: 1 },
-        { x: 19, y: 6, w: 1, h: 2, to: "rn_k1", tx: 2, ty: 6, dir: 3 },
-      ],
-      onEnter: "rn_kal_first",
-    },
-    rn_k1: {
-      id: "rn_k1",
-      name: "RESTRICTED WING",
-      theme: "station",
-      realm: "void",
-      music: "dungeon",
-      dungeon: "rnka",
-      room: [0, 0],
-      enemies: [{ k: "mbot", x: 8, y: 5 }, { k: "drone", x: 12, y: 8 }, { k: "mbot", x: 5, y: 8 }],
-      props: [{ k: "brazier", x: 4, y: 3 }, { k: "brazier", x: 14, y: 9 }],
-      signs: [{ x: 6, y: 4, text: "RESTRICTED WING. THE WING KEY IS NORTH. KAL'S DOOR IS EAST OF HERE. THE KEY IS NOT BY THAT DOOR.", kind: "sign" }],
-      warps: [
-        { x: 0, y: 6, w: 1, h: 2, to: "rn_ac", tx: 17, ty: 6, dir: 2 },
-        { x: 8, y: 0, w: 2, h: 1, to: "rn_kkey", tx: 8, ty: 9, dir: 1 },
-        { x: 17, y: 6, w: 1, h: 2, to: "rn_kdoor", tx: 2, ty: 6, dir: 3 },
-      ],
-    },
-    rn_kkey: {
-      id: "rn_kkey",
-      name: "WING CACHE",
-      theme: "station",
-      realm: "void",
-      music: "dungeon",
-      dungeon: "rnka",
-      room: [0, 1],
-      enemies: [{ k: "drone", x: 12, y: 5 }],
-      chests: [{ id: "rn_wing_key", x: 4, y: 3, item: "key", n: 1 }],
-      props: [{ k: "brazier", x: 14, y: 8 }],
-      signs: [{ x: 8, y: 6, text: "WING KEY. CARRY IT SOUTH, THEN EAST. THIS ROOM HAS NO LOCKED DOOR.", kind: "sign" }],
-      warps: [{ x: 8, y: 11, w: 2, h: 1, to: "rn_k1", tx: 8, ty: 2, dir: 0 }],
-    },
-    rn_kdoor: {
-      id: "rn_kdoor",
-      name: "ARMOR GATE",
-      theme: "station",
-      realm: "void",
-      music: "dungeon",
-      dungeon: "rnka",
-      room: [1, 0],
-      locks: { D: { flag: "door_rnkal", key: "small" } },
-      enemies: [{ k: "mbot", x: 6, y: 8 }, { k: "vov", x: 10, y: 4, v: 4 }],
-      props: [{ k: "brazier", x: 4, y: 4 }, { k: "brazier", x: 13, y: 8 }],
-      signs: [{ x: 5, y: 6, text: "LOCKED. THE WING KEY IS BACK WEST, THEN NORTH. KAL IS PAST THIS GATE.", kind: "sign" }],
-      warps: [
-        { x: 0, y: 6, w: 1, h: 2, to: "rn_k1", tx: 15, ty: 6, dir: 2 },
-        { x: 8, y: 0, w: 2, h: 1, to: "rn_kboss", tx: 8, ty: 9, dir: 1 },
-      ],
-    },
-    rn_kboss: {
-      id: "rn_kboss",
-      name: "KAL'S STAND",
-      theme: "station",
-      realm: "void",
-      music: "boss",
-      dungeon: "rnk",
-      room: [1, 0],
-      boss: "rnkal",
-      props: [{ k: "brazier", x: 3, y: 3 }, { k: "brazier", x: 15, y: 3 }, { k: "brazier", x: 9, y: 8 }],
-      signs: [{ x: 5, y: 8, text: "ROBOT ARMOR. IF HE FALLS, HE GIVES THE SEAL KEY. THAT DOOR IS NOT IN THIS ROOM.", kind: "sign" }],
-      warps: [{ x: 8, y: 11, w: 2, h: 1, to: "rn_kdoor", tx: 8, ty: 2, dir: 0 }],
-    },
-    rn_sealdoor: {
-      id: "rn_sealdoor",
-      name: "SEAL HALL",
-      theme: "station",
-      realm: "void",
-      music: "station",
-      dungeon: "rnk",
-      room: [0, 0],
-      locks: { D: { flag: "door_rnscroll", key: "small" } },
-      props: [{ k: "brazier", x: 4, y: 5 }],
-      signs: [{ x: 5, y: 6, text: "LOCKED. THE KEY IS FROM KAL, IN THE EAST VAULT. IT IS NOT IN THIS ROOM.", kind: "sign" }],
-      warps: [
-        { x: 8, y: 11, w: 2, h: 1, to: "rn_ac", tx: 9, ty: 2, dir: 0 },
-        { x: 8, y: 0, w: 2, h: 1, to: "rn_scroll", tx: 8, ty: 9, dir: 1 },
-      ],
-    },
-    rn_scroll: {
-      id: "rn_scroll",
-      name: "THE LAST PIECE",
-      theme: "station",
-      realm: "void",
-      music: "station",
-      props: [{ k: "scroll", x: 9, y: 4 }, { k: "brazier", x: 4, y: 6 }],
-      signs: [{ x: 9, y: 6, text: "A SCROLL.", kind: "sign", script: "rn_scroll_read" }],
-      warps: [
-        { x: 8, y: 11, w: 2, h: 1, to: "rn_sealdoor", tx: 8, ty: 2, dir: 0 },
-        { x: 8, y: 0, w: 2, h: 1, to: "rn_seal", tx: 8, ty: 9, dir: 1, need: "rn_scroll" },
-      ],
-      onEnter: "rn_scroll_read",
-    },
-    rn_seal: {
-      id: "rn_seal",
-      name: "THE FIRE SEAL",
-      theme: "dream",
-      realm: "void",
-      music: "boss",
-      props: [{ k: "gtorch", x: 9, y: 4 }, { k: "brazier", x: 4, y: 8 }],
-      signs: [{ x: 6, y: 8, text: "THE FIRE IS WITHIN. BREAK THE SEAL.", kind: "sign" }],
-      onEnter: "rn_seal_break",
-    },
-    rn_back: {
-      id: "rn_back",
-      name: "PIONEER POUR",
-      theme: "wood",
-      realm: "desert",
-      music: "saloon",
-      peace: !0,
-      npcs: [
-        { id: "skippy", x: 10, y: 6, dir: 2, talk: "rn_give" },
-        { id: "ros", x: 13, y: 5, dir: 2, talk: "rn_ros" },
-      ],
-      props: [{ k: "brazier", x: 5, y: 4 }],
-      signs: [{ x: 6, y: 8, text: "SKIPPY CAN RETURN. THE FIRE ARC IS HIS.", kind: "sign" }],
-      onEnter: "rn_give",
-    },
-    rn_thanks: {
-      id: "rn_thanks",
-      name: "PIONEER POUR",
-      theme: "wood",
-      realm: "desert",
-      music: "saloon",
-      peace: !0,
-      npcs: [
-        { id: "ronin", x: 7, y: 6, dir: 3, talk: "rn_after" },
-        { id: "ros", x: 14, y: 5, dir: 2, talk: "rn_ros_thanks" },
-      ],
-      props: [{ k: "brazier", x: 4, y: 3 }, { k: "brazier", x: 15, y: 3 }],
-      signs: [{ x: 10, y: 3, text: "THE BAR IS QUIET. RONIN KEPT HIS WORD.", kind: "sign" }],
-    },
-  });
-  Object.assign(Zs, {
-    rn_pour: dsRoom(18, 12, "e"),
-    rn_club: [
-      "####################",
-      "#n................n#",
-      "#..................#",
-      "#..................#",
-      "#......rrrrrr......#",
-      "#......rrrrrr......#",
-      ".......rrrrrr......#",
-      ".......rrrrrr......#",
-      "#......rrrrrr......#",
-      "#..................#",
-      "#n................n#",
-      "####################",
-    ],
-    rn_torch: dsRoom(18, 12, "e"),
-    rn_s1: dsRoom(18, 12, "nwe"),
-    rn_skey: dsRoom(18, 12, "s"),
-    rn_s2: dsRoom(18, 12, "wD"),
-    rn_shadow: dsRoom(18, 12, "s"),
-    rn_ac: dsRoom(20, 12, "ne"),
-    rn_k1: dsRoom(18, 12, "nwe"),
-    rn_kkey: dsRoom(18, 12, "s"),
-    rn_kdoor: dsRoom(18, 12, "wD"),
-    rn_kboss: dsRoom(18, 12, "s"),
-    rn_sealdoor: dsRoom(18, 12, "sD"),
-    rn_scroll: dsRoom(18, 12, "ns"),
-    rn_seal: dsRoom(18, 12, "s"),
-    rn_back: dsRoom(18, 12, ""),
-    rn_thanks: [
-      "####################",
-      "#..................#",
-      "#..HHHH............#",
-      "#..H..H............#",
-      "#..................#",
-      "#..................#",
-      "#..................#",
-      "#..................#",
-      "#..................#",
-      "#..................#",
-      "#..................#",
-      "####################",
-    ],
-  });
-  Object.assign(oa, {
-    ros_ronin_offer: [
-      h("ros", "SKIPPY. RONIN GOT THE PLANS. THE FIRE SEAL. THE PORTAL."),
-      h("ros", "HE SAYS WAIT HERE. I KEEP YOU SAFE. HE RIDES THE UNSEEN REALM."),
-      h("ros", "SIT, AND THE RIDE IS HIS. YOU CAN SAY NOT YET."),
-      { t: "choice", a: "tale_ronin_choice", tale: "ronin" },
-    ],
-    tale_ronin_yes: [
-      h("ros", "THEN SIT. YOU WAKE AS RONIN. THIS SEAT STAYS YOURS."),
-      { t: "fn", f: "taleYes" },
-    ],
-    tale_ronin_no: [h("ros", "THE SEAT STAYS. GO WHEN YOU ARE READY. I AM NOT MOVING YOU.")],
-    santt_pour: [
-      h("santt", "..."),
-      h("santt", "THAT SEAT IS HIS. I AM ONLY POINTING."),
-      h("santt", "I GO BACK TO THE WORK."),
-    ],
-    rn_after: [h("ronin", "THE FIRE ARC IS ON YOUR SWORD. I HOLD NEUTRAL GROUND.")],
-    rn_open: [
-      h("skippy", "SPIKE RODE THE PLANS HERE. A FIRE SEAL. A PORTAL."),
-      h("ronin", "WAIT. ROS KEEPS YOU SAFE. I GO TO THE UNSEEN REALM."),
-      h("ros", "I HAVE HIM. RIDE."),
-      { t: "flag", f: "rn_heard" },
-      { t: "save" },
-    ],
-    rn_skippy: [h("skippy", "I WILL WAIT. ROS IS HERE.")],
-    rn_ros: [h("ros", "HE STAYS. YOU RIDE. THE SUPERNOVA IS EAST.")],
-    rn_deejay: [
-      h("deejay", "RONIN. THE FLOOR STAYS QUIET WHILE YOU ARE ON IT."),
-      h("deejay", "AN ANCIENT MYSTERY. THE PLACE WHERE FIRE WAS BORN."),
-      h("ronin", "SHOW ME."),
-      { t: "flag", f: "rn_deejay" },
-      { t: "fn", f: "pixelate" },
-      { t: "fade", m: "white" },
-      { t: "warp", area: "rn_torch", x: 8, y: 8, dir: 1 },
-      { t: "fade", m: "in" },
-      { t: "save" },
-    ],
-    rn_torch_talk: [
-      { t: "fade", m: "in" },
-      h("fire", "TO BREAK THE SEAL, GATHER THE FLAMES."),
-      h("fire", "SMOKE FIRST. THE RIDER IN BLACK. THEN THE ACADEMY."),
-      h("ronin", "..."),
-      { t: "flag", f: "rn_torch" },
-      { t: "save" },
-    ],
-    rn_shadow_meet: [
-      h("shadow", "SANTT HAS MY OATH. THIS IS A SPAR. NOT HATE."),
-      h("ronin", "THEN THE SMOKE."),
-    ],
-    rn_shadow_down: [
-      h("shadow", "A FAIR TRIAL. THE SMOKE IS YOURS."),
-      h("shadow", "WHERE THERE IS SMOKE, THERE IS FIRE."),
-      h("ronin", "I TAKE IT."),
-      { t: "give", item: "smoke" },
-      { t: "flag", f: "smoke_got" },
-      { t: "fn", f: "armSmoke" },
-      { t: "warp", area: "rn_ac", x: 8, y: 7, dir: 3 },
-      { t: "save" },
-    ],
-    rn_kal_first: [
-      h("kal", "RONIN. DO NOT OPEN THE SEAL."),
-      h("ronin", "THE FIRE ASKED."),
-      h("kal", "THEN WE FIGHT. I WEAR THE ARMOR. I AM NOT YOUR ENEMY."),
-      { t: "flag", f: "rn_kal_met" },
-      { t: "save" },
-    ],
-    rn_kal_again: [h("kal", "THE VAULT IS EAST. THE DOOR YOU WANT IS NOT BESIDE ME.")],
-    rn_kal_after: [h("kal", "THE KEY IS YOURS. THE SEAL DOOR IS NORTH OF THE ACADEMY. I STILL WISH IT STAYED SHUT.")],
-    rn_kal_down: [
-      h("kal", "THE ARMOR IS QUIET. I GUARDED THE SEAL OUT OF CAUTION."),
-      h("kal", "TAKE THE KEY. THE DOOR IS NOT IN THIS ROOM."),
-      h("ronin", "UNDERSTOOD."),
-      { t: "give", item: "key" },
-      { t: "flag", f: "rn_key_got" },
-      { t: "save" },
-    ],
-    rn_scroll_read: [
-      h("sys", "THE SCROLL SAYS THE FIRE IS WITHIN HIM."),
-      h("ronin", "WITHIN ME."),
-      { t: "flag", f: "rn_scroll" },
-      { t: "save" },
-    ],
-    rn_scroll_again: [h("ronin", "THE FIRE IS WITHIN. NORTH.")],
-    rn_seal_break: [
-      h("fire", "THE SEAL BREAKS. THE FIRE WAS YOURS."),
-      h("ronin", "..."),
-      { t: "flag", f: "rn_seal" },
-      { t: "fn", f: "sealBurst" },
-      { t: "warp", area: "rn_back", x: 8, y: 7, dir: 3 },
-    ],
-    rn_give: [
-      h("ronin", "SKIPPY. THE SEAL IS OPEN."),
-      h("skippy", "THEN I CAN RETURN."),
-      h("ronin", "YOUR SWORD THROWS A FIRE ARC. AT FULL LIFE."),
-      { t: "fn", f: "throughRonin" },
-    ],
-    tale_ronin_close: [
-      h("ronin", "THANK YOU. YOU REMINDED ME THE FIRE IS MINE."),
-      h("ronin", "YOUR SWORD THROWS A FIRE ARC NOW."),
-      h("ronin", "AT FULL LIFE, THE BLADE SENDS IT ACROSS THE ROOM."),
-      h("skippy", "I WILL CARRY THE FIRE ON THE SWORD."),
-      { t: "flag", f: "tale_ronin" },
-      { t: "flag", f: "fireball_got" },
-      { t: "warp", area: "saloon", x: 10, y: 8, dir: 1 },
-      { t: "save" },
-    ],
-    rn_ros_thanks: [h("ros", "HE IS SAFE. THE SEAT HELD. TAKE THE GIFT AND RIDE.")],
-  });
-  Object.assign(Ce, {
-    rn_kal_warn: [
-      { need: "boss_kal", s: "rn_kal_after" },
-      { need: "rn_kal_met", s: "rn_kal_again" },
-      { s: "rn_kal_first" },
-    ],
-    rn_scroll_read: [
-      { need: "rn_scroll", s: "rn_scroll_again" },
-      { s: "rn_scroll_read" },
-    ],
-  });
-
   STORY_ROWS = [
     { id: "skippy", name: "SKIPPY'S QUEST", sub: "THE MAIN RIDE. THE RED KING IS MISSING", play: !0, save: "sq_save_v1", who: "skippy" },
     { id: "ros", name: "THE ROGUE OUTLAW SHERIFF", sub: "A SIDE QUEST. IT RETURNS TO SKIPPY", play: !0, save: "sq_save_ros_v1", who: "ros" },
-    { id: "spike", name: "SPIKE", sub: "SOON", play: !1, who: "spike" },
+    { id: "spike", name: "SPIKE", sub: "SOON. AFTER CHAPTER 7", play: !1, who: "spike" },
     { id: "drill", name: "DRILL SERGEANT", sub: "A SIDE QUEST. IT RETURNS TO SKIPPY", play: !0, save: "sq_save_ds_v1", who: "drill" },
-    { id: "ronin", name: "RONIN", sub: "A SIDE QUEST. IT RETURNS TO SKIPPY", play: !0, save: "sq_save_ronin_v1", who: "ronin" },
+    { id: "ronin", name: "RONIN", sub: "SOON. AFTER CHAPTER 8", play: !1, who: "ronin" },
     { id: "ramshackle", name: "RAMSHACKLE", sub: "A SIDE QUEST. IT RETURNS TO SKIPPY", play: !0, save: "sq_save_ram_v1", who: "ramshackle" },
     { id: "santt", name: "SANTT", sub: "SOON. LAST", play: !1, who: "santt" },
   ];
@@ -9992,7 +9486,6 @@ canvas{display:block;width:100%;aspect-ratio:320/224;image-rendering:pixelated;i
     { id: "lasso", name: "SHERIFF LASSO", tier: 2, from: "TALE", where: "ROS", opens: "GRAPPLE LATCHES" },
     { id: "axe", name: "RAM AXE", tier: 3, from: "TALE", where: "RAMSHACKLE", opens: "THICK WOOD" },
     { id: "heavy", name: "HEAVY BLASTER", tier: 3, from: "TALE", where: "DRILL", opens: "REINFORCED CASES" },
-    { id: "fireball", name: "FIRE ARC", tier: 3, from: "TALE", where: "RONIN", opens: "SWORD ARC AT FULL LIFE" },
     { id: "plasma", name: "PLASMA EDGE", tier: 3, from: "SHOP", where: "CADET STORE", opens: "A HARDER SWING" },
     { id: "disc", name: "BOOMERANG DISC", tier: 2, from: "SHOP", where: "CADET STORE", opens: "A RETURNING THROW" },
     { id: "suit", name: "RIDING SUIT", tier: 2, from: "SHOP", where: "CADET STORE", opens: "SOFTER HITS" },
@@ -10071,23 +9564,6 @@ canvas{display:block;width:100%;aspect-ratio:320/224;image-rendering:pixelated;i
       close: "THE MEMORY ENDS. THE BLASTER STAYS.",
       place: "A TALE AT THE MOON COLONY",
     },
-    {
-      id: "ronin",
-      n: 5,
-      title: "RONIN",
-      teller: "ros",
-      hero: "ronin",
-      save: "sq_save_ronin_v1",
-      need: "dl_ronin",
-      heard: "tale_ronin",
-      area: "saloon",
-      x: 10,
-      y: 8,
-      face: 1,
-      objective: "PIONEER POUR: ROS KEEPS A SEAT. RONIN SENT WORD.",
-      close: "THE FIRE ARC STAYS ON THE SWORD. THE SEAL IS OPEN.",
-      place: "A TALE AT THE PIONEER POUR",
-    },
   ];
   var CHOICES = {
     tale_ros_choice: {
@@ -10122,24 +9598,6 @@ canvas{display:block;width:100%;aspect-ratio:320/224;image-rendering:pixelated;i
       opts: [
         ["SIT FOR THE MEMORY", "tale_drill_yes"],
         ["NOT YET", "tale_drill_no"],
-      ],
-    },
-    tale_ronin_choice: {
-      tale: "ronin",
-      who: "ros",
-      back: "tale_ronin_no",
-      opts: [
-        ["HEAR RONIN", "tale_ronin_yes"],
-        ["NOT YET", "tale_ronin_no"],
-      ],
-    },
-    home_rest: {
-      strip: !0,
-      prompt: "GET SOME REST?",
-      back: "home_rest_no",
-      opts: [
-        ["REST", "home_rest_yes"],
-        ["NOT YET", "home_rest_no"],
       ],
     },
   };
@@ -12803,7 +12261,6 @@ ram_mem_amulet: [
     ((ee.space_board = !0),
       A.story === "ramshackle" && (ee.ram_board = !0),
       A.story === "drill" && (ee.ds_board = !0),
-      A.story === "ronin" && (ee.rn_board = !0),
       (d.ownB = Math.max(1, d.ownB || 1)),
       (d.gearB = Math.max(1, Math.min(d.gearB || 1, d.ownB))));
   }
@@ -13301,19 +12758,6 @@ ram_mem_amulet: [
   }
   function ridingNpc(id) {
     return id === "slide" || id === "cavendish" || id === "jazz" || id === "x_lane";
-  }
-  function voidRider(id) {
-    return !!id && id !== "nuke" && id !== "fire";
-  }
-  function boardUnder(id) {
-    return (
-      ridingNpc(id) ||
-      id === "ronin" ||
-      id === "ros" ||
-      id === "drill" ||
-      id === "ramshackle" ||
-      (!!w && w.realm === "void" && voidRider(id))
-    );
   }
   function drawRace() {
     let r = A.race;
@@ -14439,17 +13883,11 @@ ram_mem_amulet: [
       };
     }
     function nr(e) {
-      if (e.talk === "ros_saloon" && Z("dl_ronin") && !Z("tale_ronin")) return !1;
       return (
         (!e.hide || !Z(e.hide)) &&
         (!e.hide2 || !Z(e.hide2)) &&
         (!e.show || (/^ch\d+_done$/.test(e.show) ? reached(e.show) : Z(e.show)))
       );
-    }
-    function rosStanding() {
-      for (let f of Ta)
-        if (f.vis && f.leave <= 0 && (f.alpha == null || f.alpha > 0.5) && (f.look || f.id) === "ros") return !0;
-      return !1;
     }
     function drillStandsDown() {
       if (A.story !== "skippy" || !ee || !reached("ch5_done")) return;
@@ -14465,12 +13903,8 @@ ram_mem_amulet: [
         (A.hailT = 6.5));
     }
     function Gt() {
-      if (A.story === "ronin") return !1;
-      for (let e of Xe) {
-        if (!sa[e] || sa[e].realm !== w.realm) continue;
-        if (e === "ros" && rosStanding()) continue;
-        return ((_.id = e), !0);
-      }
+      for (let e of Xe)
+        if (sa[e] && sa[e].realm === w.realm) return ((_.id = e), !0);
       return !1;
     }
     function Yt(e) {
@@ -14543,7 +13977,7 @@ ram_mem_amulet: [
         _.on)
       ) {
         let E = Ne[i];
-        ((_.x = d.x - E[0] * 40), (_.y = d.y - E[1] * 40), (_.dir = i));
+        ((_.x = d.x - E[0] * 14), (_.y = d.y - E[1] * 14), (_.dir = i));
       }
       ((r.state = "none"), (r.kind = w.boss || ""), (r.sub = ""), Zr());
       let s = w.boss ? Se[w.boss] : null;
@@ -14558,6 +13992,12 @@ ram_mem_amulet: [
         spawnClear(),
         w.onEnter && !ee["oe_" + e] && ((ee["oe_" + e] = !0), ye(w.onEnter)),
         hailDrill(),
+        e === "home" &&
+          A.story === "skippy" &&
+          Z("ch9_done") &&
+          !Z("dl_called") &&
+          !Z("dl_left") &&
+          ye("spike_dl_call"),
         e === "hub" &&
           A.story === "skippy" &&
           Z("ch9_done") &&
@@ -14565,12 +14005,7 @@ ram_mem_amulet: [
           !Z("dl_called") &&
           ye("cash_rest"),
         armEye(),
-        (Z("woke") || A.story === "ros" || A.story === "ramshackle" || A.story === "drill" || A.story === "ronin") && e !== "dream" && xe());
-    }
-    function nearHomeBed() {
-      let tx = Math.floor(d.x / 16),
-        ty = Math.floor(d.y / 16);
-      return tx >= 13 && tx <= 17 && ty >= 3 && ty <= 4;
+        (Z("woke") || A.story === "ros" || A.story === "ramshackle" || A.story === "drill") && e !== "dream" && xe());
     }
     function inWarp(x, y) {
       for (let C of w.warps || [])
@@ -14583,98 +14018,20 @@ ram_mem_amulet: [
           return !0;
       return !1;
     }
-    function spawnBlocked(x, y) {
-      return ja(x, y, 5, 5, 2, !1, Ut()) || inWarp(x, y);
-    }
-    function spriteStacked(x, y, ox, oy) {
-      return Math.abs(x - ox) < 12 && Math.abs(y - oy) < 12;
-    }
-    function riderBox(x, y) {
-      return { l: x - 16, t: y - 28, r: x + 16, b: y + 6 };
-    }
-    function boxesOverlap(a, b) {
-      return a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t;
-    }
-    function taleRider(id) {
-      return id === "ronin" || id === "ros" || id === "skippy" || id === "santt" || id === "drill";
-    }
-    function roninTaleRoom() {
-      return !!(w && (A.story === "ronin" || String(w.id || "").indexOf("rn_") === 0));
-    }
-    function spreadRiders() {
-      if (!roninTaleRoom()) return;
-      let spots = [{ kind: "p", x: d.x, y: d.y }];
-      _.on && taleRider(_.id) && spots.push({ kind: "f", x: _.x, y: _.y });
-      for (let f of Ta)
-        f.vis && !(f.leave > 0) && taleRider(f.look || f.id) && spots.push({ kind: "n", n: f, x: f.x, y: f.y });
-      for (let pass = 0; pass < 8; pass++) {
-        let moved = !1;
-        for (let i = 1; i < spots.length; i++)
-          for (let j = 0; j < i; j++) {
-            if (!boxesOverlap(riderBox(spots[i].x, spots[i].y), riderBox(spots[j].x, spots[j].y))) continue;
-            let mover = spots[i].kind === "p" ? spots[j] : spots[i],
-              anchor = mover === spots[i] ? spots[j] : spots[i],
-              dx = mover.x - anchor.x,
-              dy = mover.y - anchor.y;
-            Math.abs(dx) < 12 && (dx = dx < 0 ? -48 : 48);
-            let len = Math.hypot(dx, dy) || 1,
-              nx = Math.max(24, Math.min(we * 16 - 24, anchor.x + (dx / len) * 48)),
-              ny = Math.max(36, Math.min(ve * 16 - 24, anchor.y + (dy / len) * 20));
-            spawnBlocked(nx, ny) && ((nx = Math.min(we * 16 - 24, anchor.x + 40)), (ny = anchor.y));
-            ((mover.x = nx), (mover.y = ny));
-            mover.kind === "p"
-              ? ((d.x = nx), (d.y = ny), (d.safeX = nx), (d.safeY = ny))
-              : mover.kind === "f"
-                ? ((_.x = nx), (_.y = ny))
-                : ((mover.n.x = nx), (mover.n.y = ny));
-            moved = !0;
-          }
-        if (!moved) return;
-      }
-    }
-    function crowdAt(x, y) {
-      for (let f of Ta) if (f.vis && !(f.leave > 0) && spriteStacked(x, y, f.x, f.y)) return !0;
-      for (let f of ce) if (!f.dead && spriteStacked(x, y, f.x, f.y)) return !0;
-      return !1;
-    }
-    function nudgeOffWall() {
-      if (!spawnBlocked(d.x, d.y)) return;
+    function spawnClear() {
+      let blocked = (x, y) => ja(x, y, 5, 5, 2, !1, Ut()) || inWarp(x, y);
+      if (!blocked(d.x, d.y)) return;
       for (let r = 1; r <= 12; r++)
         for (let dy = -r; dy <= r; dy++)
           for (let dx = -r; dx <= r; dx++) {
             if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
             let nx = d.x + dx * 8,
               ny = d.y + dy * 8;
-            if (!spawnBlocked(nx, ny)) {
+            if (!blocked(nx, ny)) {
               ((d.x = nx), (d.y = ny), (d.safeX = nx), (d.safeY = ny));
               return;
             }
           }
-    }
-    function nudgeOffCrowd() {
-      if (!crowdAt(d.x, d.y)) return;
-      let dirs = [
-        [1, 0],
-        [-1, 0],
-        [0, 1],
-        [0, -1],
-        [1, 1],
-        [-1, 1],
-        [1, -1],
-        [-1, -1],
-      ];
-      for (let step = 32; step <= 80; step += 16)
-        for (let dir of dirs) {
-          let nx = d.x + dir[0] * step,
-            ny = d.y + dir[1] * step;
-          if (!spawnBlocked(nx, ny) && !crowdAt(nx, ny)) {
-            ((d.x = nx), (d.y = ny), (d.safeX = nx), (d.safeY = ny));
-            return;
-          }
-        }
-    }
-    function spawnClear() {
-      (nudgeOffWall(), nudgeOffCrowd(), spreadRiders());
     }
     function releaseStaleLocks() {
       let scene = !!(Ae || q || le || ue || z || K || A.choice || A.trans || A.paused);
@@ -14688,9 +14045,6 @@ ram_mem_amulet: [
     }
     function xe() {
       if (w.id === "dream" || A.state !== "play") return;
-      syncFireArc();
-      if (A.story === "ronin" && Mt !== "sq_save_ronin_v1") Mt = "sq_save_ronin_v1";
-      if (A.story === "skippy" && Mt === "sq_save_ronin_v1") Mt = "sq_save_v1";
       let e = {
         z: d.z,
         v: 1,
@@ -14764,35 +14118,6 @@ ram_mem_amulet: [
         (A.paused = !1),
         (A.choice = null));
     }
-    function EtRonin() {
-      (Kt(),
-        (d.hp = 10),
-        (d.maxHp = 10),
-        (d.coins = 0),
-        (d.arrows = 0),
-        (d.magic = 0),
-        (d.lantern = 0),
-        (d.ward = 0),
-        (d.shards = 0),
-        (d.items = { katana: !0 }),
-        (d.melee = "katana"),
-        (d.wep = "katana"),
-        (d.pri = ""),
-        (d.sec = ""),
-        (d.tool = ""),
-        (d.act = ""),
-        settleHands(),
-        (d.cds = {}),
-        (ee.rn_board = !0),
-        (ee.space_board = !0),
-        (ee.rn_nocont = !0),
-        (d.ownB = 1),
-        (d.gearB = 1),
-        (A.state = "play"),
-        (A.st = 0),
-        grantStoryBoard(),
-        ba("rn_pour", 8, 8, 1));
-    }
     function EtDrill() {
       (Kt(),
         (d.coins = 0),
@@ -14847,10 +14172,6 @@ ram_mem_amulet: [
         EtDrill();
         return;
       }
-      if (A.story === "ronin") {
-        EtRonin();
-        return;
-      }
       (Kt(),
         (d.pri = ""),
         (d.sec = ""),
@@ -14894,68 +14215,8 @@ ram_mem_amulet: [
           patchHeavySave(data, key === "sq_save_v1") && localStorage.setItem(key, JSON.stringify(data));
         } catch (e) {}
     }
-    function patchFireArc(data, grant) {
-      if (!data || typeof data !== "object") return !1;
-      let items = data.items || {},
-        flags = data.flags || (data.flags = {}),
-        had = !!(
-          items.fireball ||
-          data.pri === "fireball" ||
-          data.sec === "fireball" ||
-          data.tool === "fireball" ||
-          data.act === "fireball" ||
-          data.z === "fireball" ||
-          data.hold === "fireball"
-        );
-      if (!had) return !1;
-      items.fireball && delete items.fireball;
-      if (grant) ((flags.fireball_got = !0), (flags.tale_ronin = !0));
-      let pri = items.raygun ? "raygun" : items.bow ? "bow" : items.missile ? "missile" : "",
-        sec = items.heavy ? "heavy" : "";
-      sec === pri && (sec = "");
-      data.pri === "fireball" && (data.pri = pri);
-      data.sec === "fireball" && (data.sec = sec && sec !== data.pri ? sec : "");
-      data.tool === "fireball" && (data.tool = data.sec || data.pri || "");
-      data.act === "fireball" && (data.act = data.tool || "");
-      data.z === "fireball" && (data.z = data.pri || "bow");
-      data.hold === "fireball" && (data.hold = "");
-      return !0;
-    }
-    function migrateFireArc() {
-      for (let key of ["sq_save_v1", "sq_save_ros_v1", "sq_save_ram_v1", "sq_save_ds_v1", "sq_save_ronin_v1"])
-        try {
-          let raw = localStorage.getItem(key);
-          if (!raw) continue;
-          let data = JSON.parse(raw);
-          patchFireArc(data, key === "sq_save_v1") && localStorage.setItem(key, JSON.stringify(data));
-        } catch (e) {}
-    }
-    function syncFireArc() {
-      if (!d) return;
-      let slotted = !!(
-        (d.items && d.items.fireball) ||
-        d.pri === "fireball" ||
-        d.sec === "fireball" ||
-        d.tool === "fireball" ||
-        d.act === "fireball" ||
-        d.z === "fireball"
-      );
-      if (!slotted) return;
-      d.items && delete d.items.fireball;
-      if (A.story === "skippy") ((ee.fireball_got = !0), (ee.tale_ronin = !0));
-      let pri = d.items && d.items.raygun ? "raygun" : d.items && d.items.bow ? "bow" : "",
-        sec = d.items && d.items.heavy ? "heavy" : "";
-      sec === pri && (sec = "");
-      d.pri === "fireball" && (d.pri = pri);
-      d.sec === "fireball" && (d.sec = sec && sec !== d.pri ? sec : "");
-      d.tool === "fireball" && (d.tool = d.sec || d.pri || "");
-      d.act === "fireball" && (d.act = d.tool || "");
-      d.z === "fireball" && (d.z = d.pri || "bow");
-      d.hold === "fireball" && (d.hold = "firearc");
-    }
     function Bt() {
       migrateHeavyStores();
-      migrateFireArc();
       let e = null;
       try {
         let a = window.localStorage.getItem(Mt);
@@ -14974,9 +14235,6 @@ ram_mem_amulet: [
       }
       if (e && A.story === "drill" && !Ie[e.area]) {
         ((e.area = "ds_camp"), (e.x = p(8)), (e.y = p(7)), (e.dir = 0));
-      }
-      if (e && A.story === "ronin" && !Ie[e.area]) {
-        ((e.area = "rn_pour"), (e.x = p(8)), (e.y = p(8)), (e.dir = 1));
       }
       return !e || !Ie[e.area]
         ? !1
@@ -15011,21 +14269,7 @@ ram_mem_amulet: [
             (e.x = p(9.5)),
             (e.y = p(7.2)),
             (e.dir = 1)),
-          A.spikeReplay &&
-            ((A.spikeReplay = !1),
-            (A._spikeArrive = !0),
-            (ee.ch9_done = !0),
-            (ee.dl_called = !0),
-            (ee.dl_done = !0),
-            (ee.dl_ronin = !1),
-            (ee.dl_blocked = !1),
-            (ee.dl_arrive_said = !1),
-            (e.area = "dl_yard"),
-            (e.x = p(10)),
-            (e.y = p(13)),
-            (e.dir = 1)),
           ba(e.area, e.x / 16 - 0.5, e.y / 16 - 0.5, e.dir),
-          A._spikeArrive && ((A._spikeArrive = !1), ye("spike_dl_arrive")),
           A.story === "ros" &&
             ((A.wanted = e.wanted || 0),
             (d.wep = e.wep || "lasers"),
@@ -15222,15 +14466,10 @@ ram_mem_amulet: [
           ((d.items[e] = !0), (ee[e] = !0));
           break;
         case "heavy":
-        case "fireball":
-          break;
-        case "smoke":
-          ((d.items.smoke = !0), (ee.smoke_got = !0));
           break;
       }
       noteItem(e === "blasters" ? "lasers" : e === "brand" ? "bomb" : e === "tbow" || e === "axe" ? (e === "axe" ? "sword" : "bow") : e);
       e === "heavy" && grantHeavy();
-      e === "fireball" && grantFireball();
       let s = Ea[e] ? Ea[e].jingle : "coin";
       ((D[s] || D.coin)(),
         t &&
@@ -15279,11 +14518,6 @@ ram_mem_amulet: [
         t = a[La];
       if (!t) {
         Ae = null;
-        if (A.afterTale) {
-          let next = A.afterTale;
-          A.afterTale = "";
-          ye(next);
-        }
         return;
       }
       let i = !0;
@@ -15406,13 +14640,7 @@ ram_mem_amulet: [
           break;
         }
       }
-      i &&
-        Ae === a &&
-        (La++,
-        (Ca = 0),
-        La >= a.length &&
-          ((Ae = null),
-          A.afterTale && ((Ae = oa[A.afterTale] || null), (La = 0), (Ca = 0), (Va = !1), (A.afterTale = ""))));
+      i && Ae === a && (La++, (Ca = 0), La >= a.length && (Ae = null));
     }
     function sr(e) {
       let a = Ce[e];
@@ -15581,8 +14809,8 @@ ram_mem_amulet: [
           ne(
             e.x,
             e.y - 4,
-            A.story === "ros" || A.story === "ronin" || (w && (w.realm === "dreamland" || w.realm === "void")) ? 22 : 14,
-            A.story === "ros" || A.story === "ronin" || (w && (w.realm === "dreamland" || w.realm === "void"))
+            A.story === "ros" || (w && w.realm === "dreamland") ? 22 : 14,
+            A.story === "ros" || (w && w.realm === "dreamland")
               ? ["#fff6c0", "#ffe080", "#ffffff", "#7ad0ff"]
               : e.k === "dummy"
                 ? ["#e8c070", "#d8323a"]
@@ -15617,11 +14845,7 @@ ram_mem_amulet: [
           Q(
             r.kind === "centipede"
               ? "THE CENTIPEDE IS ENRAGED!"
-              : r.kind === "rnshadow"
-                ? "SHADOW PRESSES THE TRIAL."
-                : r.kind === "rnkal"
-                  ? "THE ARMOR HOLDS."
-                  : ut() + " IS ENRAGED!",
+              : ut() + " IS ENRAGED!",
           )),
         r.hp <= 0)
       ) {
@@ -15727,9 +14951,7 @@ ram_mem_amulet: [
         d.roll <= 0 && (d.boardDash = 0),
         d.rollCd > 0 && (d.rollCd -= e),
         d.inv > 0 && (d.inv -= e),
-        d.beamCd > 0 && (d.beamCd -= e),
-        d.arcCd > 0 && (d.arcCd -= e),
-        d.arcNote > 0 && (d.arcNote -= e));
+        d.beamCd > 0 && (d.beamCd -= e));
       if (w.surf && !E) return surfSteer(e, a);
       let f = 0,
         c = 0;
@@ -15882,7 +15104,7 @@ ram_mem_amulet: [
         ((d.fall = 0.6), D.fall(), (d.roll = 0));
         return;
       }
-      if (ie(k, Y) === "r" && w.id !== "rn_club" && d.roll <= 0 && (w.theme !== "club" || zt())) {
+      if (ie(k, Y) === "r" && d.roll <= 0 && (w.theme !== "club" || zt())) {
         let C = Ne[d.dir];
         (va(d, -C[0] * 22, -C[1] * 22, 5, 5, 2, !1, a, !1),
           D.zap(),
@@ -15939,15 +15161,6 @@ ram_mem_amulet: [
             ((ee[C.once] = !0), ye(C.script));
             break;
           }
-        if (w.id !== "home" || !nearHomeBed()) A.bedLatch = !1;
-        else if (
-          A.story === "skippy" &&
-          Z("ch9_done") &&
-          (!Z("dl_called") || Z("dl_ronin")) &&
-          !A.bedLatch
-        ) {
-          ((A.bedLatch = !0), ye("home_rest_ask"));
-        }
         for (let C of w.props || [])
           if (
             C.k === "portal" &&
@@ -16134,12 +15347,6 @@ ram_mem_amulet: [
           (a.t += e),
           (a.x += a.vx * e),
           (a.y += a.vy * e));
-        if (a.kind === "firearc") {
-          (a.trail || (a.trail = [])).push(a.x, a.y);
-          a.trail.length > 12 && a.trail.splice(0, a.trail.length - 12);
-          Math.random() < 0.45 &&
-            oe(a.x, a.y, (Math.random() - 0.5) * 28, (Math.random() - 0.5) * 18, 0.22, Math.random() < 0.5 ? "#ffe066" : "#ff9a3d", 1.6);
-        }
         let i = Math.floor(a.x / 16),
           s = Math.floor(a.y / 16);
         if (a.kind === "axe") {
@@ -16263,7 +15470,7 @@ ram_mem_amulet: [
             (a.t = 99));
           continue;
         }
-        if (ie(i, s) === "z" && (a.kind === "fire" || a.kind === "firearc")) {
+        if (ie(i, s) === "z" && a.kind === "fire") {
           (Zt(i, s), (a.t = 99));
           continue;
         }
@@ -16274,53 +15481,35 @@ ram_mem_amulet: [
         if (Wt(i, s)) {
             (a.kind === "arrow" && (D.tink(), ne(a.x, a.y, 4, ["#c89a64"], 30)),
             a.kind === "fire" && ne(a.x, a.y, 6, ["#ff9a3d", "#ffe066"], 40),
-            (a.kind === "blast" || a.kind === "heavy" || a.kind === "fireball" || a.kind === "firearc") &&
-              (ne(
-                a.x,
-                a.y,
-                a.kind === "firearc" ? 8 : 12,
-                a.kind === "fireball" || a.kind === "firearc" ? ["#fff6c0", "#ff9a3d", "#d8323a"] : ["#ffe066", "#ff9a3d", "#ffffff"],
-                a.kind === "firearc" ? 28 : 36,
-              ),
-              a.kind !== "fireball" && a.kind !== "firearc" && D.boom(),
-              (A.shake = 0.08)),
+            (a.kind === "blast" || a.kind === "heavy") &&
+              (ne(a.x, a.y, 12, ["#ffe066", "#ff9a3d", "#ffffff"], 36), D.boom(), (A.shake = 0.08)),
             (a.t = 99));
           continue;
         }
-        if (a.t > (a.kind === "firearc" ? 1.55 : a.kind === "fire" ? 0.9 : t ? 1.8 : 1.2)) {
-          a.kind === "firearc" && ne(a.x, a.y, 6, ["#fff6c0", "#ff9a3d", "#ffffff"], 22);
+        if (a.t > (a.kind === "fire" ? 0.9 : t ? 1.8 : 1.2)) {
           a.t = 99;
           continue;
         }
-        let pad = a.kind === "firearc" ? 8 : 2,
-          E =
+        let E =
           a.kind === "arrow" ||
           a.kind === "ray" ||
           a.kind === "fire" ||
-          a.kind === "firearc" ||
           a.kind === "missile" ||
           a.kind === "blast" ||
-          a.kind === "heavy" ||
-          a.kind === "fireball"
+          a.kind === "heavy"
             ? 2
             : 1;
         for (let f of ce)
           if (
             !f.dead &&
             (f.k !== "dummy" || A.story === "ros") &&
-            Math.abs(f.x - a.x) < f.def.w / 2 + pad &&
-            Math.abs(f.y - 5 - a.y) < f.def.h / 2 + pad + 1
+            Math.abs(f.x - a.x) < f.def.w / 2 + 2 &&
+            Math.abs(f.y - 5 - a.y) < f.def.h / 2 + 3
           ) {
             (_a(f, a.kind === "justice" ? 3 : E, a.x - a.vx, a.y - a.vy, a.kind === "stun" ? 0.55 : 0),
               (a.t = 99),
-              (a.kind === "firearc" || t || a.kind === "blast" || a.kind === "heavy" || a.kind === "fireball") &&
-                ne(
-                  a.x,
-                  a.y,
-                  a.kind === "firearc" ? 8 : 10,
-                  a.kind === "firearc" ? ["#fff6c0", "#ffe080", "#ffffff", "#7ad0ff"] : a.kind === "fireball" ? ["#fff6c0", "#ff9a3d"] : ["#ffe066", "#ff9a3d", "#ffffff"],
-                  a.kind === "firearc" ? 24 : 50,
-                ));
+              (t || a.kind === "blast" || a.kind === "heavy") &&
+                ne(a.x, a.y, 10, ["#ffe066", "#ff9a3d", "#ffffff"], 50));
             break;
           }
         if (a.t < 90 && r.state === "fight")
@@ -16329,8 +15518,8 @@ ram_mem_amulet: [
             if (ae(a.x, a.y, c[0], c[1]) < c[2]) {
               (Ja(f, a.kind === "cmissile" ? "comp" : a.kind, E),
                 (a.t = 99),
-                (t || a.kind === "blast" || a.kind === "heavy" || a.kind === "fireball") &&
-                  ne(a.x, a.y, 12, a.kind === "fireball" ? ["#fff6c0", "#ff9a3d"] : ["#ffe066", "#ffffff", "#ff9a3d"], 40));
+                (t || a.kind === "blast" || a.kind === "heavy") &&
+                  ne(a.x, a.y, 12, ["#ffe066", "#ffffff", "#ff9a3d"], 40));
               break;
             }
           }
@@ -16400,7 +15589,6 @@ ram_mem_amulet: [
         A.saveT > 0 && (A.saveT -= e),
         A.shake > 0 && (A.shake -= e),
         A.flash > 0 && (A.flash -= e),
-        A.pixelT > 0 && (A.pixelT -= e),
         (A.fade += Ee(A.fadeTo - A.fade, -e * 1.4, e * 1.4)));
       for (let f of ha)
         ((f.life -= e),
@@ -16803,20 +15991,8 @@ ram_mem_amulet: [
         return null;
       }
     }
-    function spikeReached(flags) {
-      return !!(flags && (flags.dl_called || flags.dl_left || flags.dl_ronin || flags.dl_done));
-    }
-    function roninChapterDone() {
-      let skip = saveFlags("sq_save_v1");
-      if (skip && (skip.tale_ronin || skip.rn_home_end || skip.fireball_got)) return !0;
-      let tale = saveFlags("sq_save_ronin_v1");
-      return !!(tale && tale.rn_home_end);
-    }
     function chapterMenuOpen(row) {
-      if (!row) return !1;
-      if (row.id === "spike") return spikeReached(saveFlags("sq_save_v1"));
-      if (row.id === "ronin") return roninChapterDone();
-      if (!row.play) return !1;
+      if (!row || !row.play) return !1;
       if (!taleRowId(row.id)) return !0;
       if (taleHeard(taleHeardId(row.id))) return !0;
       let end = taleHomeFlag(row.id),
@@ -16850,8 +16026,6 @@ ram_mem_amulet: [
     function skippyObjective() {
       if (Z("dl_called") && !Z("dl_ronin"))
         return "FIND THE DOWNLOAD PLANS. THE THRONE IS SEALED.";
-      if (Z("dl_ronin") && !Z("tale_ronin"))
-        return "PIONEER POUR: ROS KEEPS A SEAT. RONIN SENT WORD.";
       if (
         A.story === "skippy" &&
         w &&
@@ -16876,7 +16050,6 @@ ram_mem_amulet: [
         { id: "ros", text: mark("tale_ros", reached("ch2_done")) + " ROS  AFTER CHAPTER 2" },
         { id: "ram", text: mark("tale_ram", reached("ch3_done")) + " RAM  AFTER CHAPTER 3" },
         { id: "drill", text: mark("tale_drill", reached("ch5_done")) + " DRILL  MOON COLONY" },
-        { id: "ronin", text: mark("tale_ronin", Z("dl_ronin")) + " RONIN  PIONEER POUR" },
       ];
     }
     function chapterStatus(id) {
@@ -16901,19 +16074,10 @@ ram_mem_amulet: [
           if (s && s.flags && s.flags.ds_home_end) return "COMPLETE";
           if (s) return "RIDING";
         }
-        if (id === "spike") {
-          let s = JSON.parse(localStorage.getItem("sq_save_v1") || "null");
-          let f = s && s.flags;
-          if (f && (f.dl_ronin || f.dl_done)) return "COMPLETE";
-          if (spikeReached(f)) return "RIDING";
-        }
-        if (id === "ronin") return roninChapterDone() ? "COMPLETE" : "";
       } catch (e) {}
       return "";
     }
     function rowSub(i) {
-      if (i.id === "ronin") return chapterMenuOpen(i) ? "COMPLETE" : "HEAR IT ON SKIPPY'S RIDE";
-      if (i.id === "spike") return chapterMenuOpen(i) ? chapterStatus("spike") || "DREAMLAND" : "SOON";
       if (taleRowId(i.id) && !chapterMenuOpen(i)) return "HEAR IT ON SKIPPY'S RIDE";
       if ((i.id === "ros" || i.id === "ramshackle" || i.id === "drill") && (taleHeard(i.id === "ramshackle" ? "ram" : i.id === "drill" ? "drill" : "ros") || chapterStatus(i.id) === "COMPLETE"))
         return "THE TALE IS TOLD";
@@ -17056,38 +16220,6 @@ ram_mem_amulet: [
           (d.tool = "heavy"),
           (d.act = "heavy"));
     }
-    function grantFireball() {
-      ((ee.fireball_got = !0), A.story === "skippy" && (ee.tale_ronin = !0));
-      d.items && delete d.items.fireball;
-      syncFireArc();
-      A.story === "skippy" && settleHands();
-    }
-    function throughRonin() {
-      ((ee.rn_home_end = !0), (ee.rn_seal = !0));
-      A.state === "play" && xe();
-      ((A.story = "skippy"),
-        (Mt = "sq_save_v1"),
-        (A.paused = !1),
-        (A.choice = null),
-        (A.taleFrom = ""),
-        (A.pixelT = 0),
-        (A.rosLeave = 0));
-      Bt() || Et();
-      ((ee.tale_ronin = !0), (ee.fireball_got = !0), (ee.rn_seal = !0));
-      (grantFireball(),
-        ba("rn_thanks", 9, 6, 2),
-        (A.banner = ""),
-        (A.bannerT = 0),
-        (d.hold = "firearc"),
-        (d.holdT = 8),
-        (d.inv = 0),
-        (d.dir = 2),
-        (A.afterTale = ""),
-        ye("tale_ronin_close"),
-        standBeside(),
-        xe(),
-        (A.saveT = 0));
-    }
     function standBeside() {
       for (let f of Ta) {
         if (!f.vis || f.leave > 0) continue;
@@ -17097,7 +16229,6 @@ ram_mem_amulet: [
           f.dir = 2;
         }
       }
-      spreadRiders();
     }
     function throughDrill() {
       ((Mt = "sq_save_ds_v1"), (ee.ds_home_end = !0), (ee.ds_ready = !0));
@@ -17447,11 +16578,9 @@ ram_mem_amulet: [
             i[0],
             i[1],
             18,
-            A.story === "ronin"
-              ? ["#fff6c0", "#ffe080", "#ffffff", "#7ad0ff"]
-              : A.story === "ros"
-                ? ["#3dff6a", "#f0c060", "#ffffff", "#4a3a28"]
-                : ["#ff4fd8", "#c87a30", "#ffffff", "#1a0e24"],
+            A.story === "ros"
+              ? ["#3dff6a", "#f0c060", "#ffffff", "#4a3a28"]
+              : ["#ff4fd8", "#c87a30", "#ffffff", "#1a0e24"],
             90,
           ),
           D.boom()),
@@ -19017,29 +18146,7 @@ ram_mem_amulet: [
         style: "",
       },
     });
-    function replaySpike() {
-      ((A.story = "skippy"), (Mt = "sq_save_v1"), (A.spikeReplay = !0));
-      if (!Bt()) {
-        (Kt(),
-          (A.state = "play"),
-          (A.st = 0),
-          (A.spikeReplay = !1),
-          (ee.woke = !0),
-          (ee.ch9_done = !0),
-          (ee.dl_called = !0),
-          (ee.dl_done = !0),
-          (ee.dl_ronin = !1),
-          (ee.dl_blocked = !1),
-          (d.sit = !1),
-          ba("dl_yard", 10, 13, 1),
-          ye("spike_dl_arrive"));
-      }
-    }
     function enterStory(id) {
-      if (id === "spike") {
-        replaySpike();
-        return;
-      }
       let row = STORY_ROWS.filter((s) => s.id === id)[0] || STORY_ROWS[0];
       ((A.story = row.id), (Mt = row.save || "sq_save_v1"));
       try {
@@ -19260,7 +18367,7 @@ ram_mem_amulet: [
       for (let a = 0; a < 16; a++)
         I((a * 23) % 320, 20 + ((a * 17) % 70), 2, 2, "#fff2c8");
       (v(n, "SPACE RIDERS", 160, 8, "#ff4fd8", 2, "center", "#2a0a14"),
-        v(n, window.__SQ_BUILD || "b50", 312, 8, "#fff6c0", 1, "right", "#2a0a14"),
+        v(n, window.__SQ_BUILD || "b47", 312, 8, "#fff6c0", 1, "right", "#2a0a14"),
         v(n, "SIDE QUESTS COME HOME", 160, 28, "#ffcc33", 1, "center", "#2a0a14"));
       let a = 58;
       for (let t = 0; t < STORY_ROWS.length; t++) {
@@ -19451,31 +18558,10 @@ ram_mem_amulet: [
       });
       v(n, "BACK CANCELS", 160, 176, "#c8b090", 1, "center", "#000");
     }
-    function drawStripChoice(spec) {
-      let g = speechGeom(!1),
-        ink = [],
-        prompt = spec.prompt || "";
-      na(g.x, g.y, g.w, g.h, "#ffcc33");
-      v(n, prompt, g.textX, g.y + 6, "#ffcc33", 1, "", X);
-      ink.push(inkOf(prompt, g.textX, g.y + 6, ""));
-      spec.opts.forEach((row, i) => {
-        let y = g.y + 22 + i * 16,
-          on = A.choice.sel === i,
-          label = (on ? "> " : "  ") + row[0];
-        (on && I(g.textX - 4, y - 2, Math.min(120, g.w - g.textX - 8), 14, "#3a2818"),
-          v(n, label, g.textX, y, on ? "#ffcc33" : "#ffffff", 1, "", X),
-          ink.push(inkOf(label, g.textX, y, "")));
-      });
-      A.choiceInk = { box: { x: g.x, y: g.y, w: g.w, h: g.h }, lines: ink };
-    }
     function drawChoice() {
       if (!A.choice) return;
       let spec = CHOICES[A.choice.id];
       if (!spec) return;
-      if (spec.strip) {
-        drawStripChoice(spec);
-        return;
-      }
       let ink = [],
         box = { x: 36, y: 48, w: 248, h: 36 + spec.opts.length * 18 + 28 };
       (I(box.x, box.y, box.w, box.h, "#140c08"),
@@ -19532,8 +18618,7 @@ ram_mem_amulet: [
         e.textContent = "THE SLUGGER IS NOT HOME\nLET'S RIDE!";
       else if (A.choice)
         e.textContent =
-          ((CHOICES[A.choice.id].prompt || "") + "\n" +
-          CHOICES[A.choice.id].opts.map((a) => a[0]).join("\n") + "\nsel " + A.choice.sel).trim();
+          CHOICES[A.choice.id].opts.map((a) => a[0]).join("\n") + "\nsel " + A.choice.sel;
       else if (A.state === "play")
         e.textContent =
           (w ? w.name : "") +
@@ -19910,34 +18995,6 @@ ram_mem_amulet: [
       if (!Z("ds_pluto")) return "SOUTH: THE PLUTO CONQUEST";
       return "ELITE HALL. THE PORTAL TAKES YOU HOME TO SKIPPY.";
     }
-    function rnObjective() {
-      let id = (w && w.id) || "";
-      if (id === "rn_pour") return "PIONEER POUR. THE SUPERNOVA IS EAST.";
-      if (id === "rn_club") return "DEEJAY. WHERE FIRE WAS BORN.";
-      if (id === "rn_torch") return "THE TORCH. GATHER THE FLAMES.";
-      if (id.indexOf("rn_s") === 0 || id === "rn_shadow") return "SHADOW. A TRIAL. TAKE THE SMOKE.";
-      if (id.indexOf("rn_k") === 0 || id === "rn_kboss") return "KAL. ROBOT ARMOR. THE KEY IS NOT BY ITS DOOR.";
-      if (id === "rn_sealdoor") return "THE SEAL DOOR. THE KEY CAME FROM KAL.";
-      if (id === "rn_scroll") return "THE SCROLL. THE FIRE IS WITHIN.";
-      if (id === "rn_seal") return "BREAK THE SEAL.";
-      if (!Z("rn_deejay")) return "SUPERNOVA. DEEJAY.";
-      if (!Z("smoke_got")) return "FIND SHADOW.";
-      if (!Z("rn_key_got")) return "THE ACADEMY. KAL GUARDS THE SEAL.";
-      if (!Z("rn_scroll")) return "THE KEY OPENS A FAR DOOR.";
-      if (!Z("rn_seal")) return "THE FIRE IS WITHIN.";
-      return "THE POUR. SKIPPY IS WAITING.";
-    }
-    function nearPortalLabel() {
-      if (!w || w.id !== "cosmos") return "";
-      let best = "",
-        bestD = 42;
-      for (let prop of w.props || []) {
-        if (prop.k !== "portal" || !prop.label) continue;
-        let dist = ae(d.x, d.y, p(prop.x), p(prop.y));
-        if (dist < bestD) ((bestD = dist), (best = prop.label));
-      }
-      return best;
-    }
     function ramObjective() {
       let id = (w && w.id) || "";
       if (id === "ram_memory" || id.indexOf("ram_mem") === 0) return "MEMORY: THE HACK ON THE MOUNTAIN";
@@ -20272,10 +19329,7 @@ ram_mem_amulet: [
       if (id === "shield") return !!(d.items.shield || Z("shield_got"));
       if (id === "amulet") return !!(d.items.amulet || Z("amulet_got"));
       if (id === "blast") return !!(d.items.blast || A.story === "drill");
-      if (id === "heavy") return A.story !== "ronin" && !!(d.items.heavy || Z("heavy_got"));
-      if (id === "fireball") return !1;
-      if (id === "katana") return !!(A.story === "ronin" || (d.items && d.items.katana));
-      if (id === "smoke") return !!(d.items && d.items.smoke) || (A.story === "ronin" && Z("smoke_got"));
+      if (id === "heavy") return !!(d.items.heavy || Z("heavy_got"));
       if (id === "plasma" || id === "disc" || id === "suit" || id === "plate" || id === "gloves" || id === "boots")
         return !!(d.items && d.items[id]);
       return !1;
@@ -20295,8 +19349,6 @@ ram_mem_amulet: [
           raygun: "RAYGUN",
           missile: "MISSILES",
           sword: "FLAME SWORD",
-          katana: "FLAMING KATANA",
-          smoke: "SMOKE",
           baton: "STUN BATON",
           hatchet: "HATCHET",
           axe: "ETERNAL AXE",
@@ -20304,7 +19356,6 @@ ram_mem_amulet: [
           amulet: "POWER AMULET",
           blast: "BLASTER",
           heavy: "HEAVY LASER BLASTER",
-          fireball: "FIREBALL",
           plasma: "PLASMA EDGE",
           disc: "BOOMERANG DISC",
         },
@@ -20319,8 +19370,6 @@ ram_mem_amulet: [
           raygun: "RAY",
           missile: "MISSILE",
           sword: "SWORD",
-          katana: "KATANA",
-          smoke: "SMOKE",
           baton: "BATON",
           hatchet: "HATCHET",
           axe: "AXE",
@@ -20328,7 +19377,6 @@ ram_mem_amulet: [
           amulet: "AMULET",
           blast: "BLAST",
           heavy: "HEAVY",
-          fireball: "FIRE",
         };
       return id ? (short ? sh : full)[id] || id.toUpperCase() : "NONE";
     }
@@ -20366,7 +19414,6 @@ ram_mem_amulet: [
         amulet: 2.8,
         blast: 0.34,
         heavy: 0.36,
-        fireball: 0.4,
       }[id] || 0.4;
       return Math.min(1, itemLeft(id) / max);
     }
@@ -20396,7 +19443,7 @@ ram_mem_amulet: [
     }
     function toolish(id) {
       return (
-        ["lasers", "justice", "lasso", "bomb", "bow", "raygun", "missile", "shield", "amulet", "blast", "heavy", "fireball", "disc"].indexOf(
+        ["lasers", "justice", "lasso", "bomb", "bow", "raygun", "missile", "shield", "amulet", "blast", "heavy", "disc"].indexOf(
           id,
         ) >= 0
       );
@@ -20509,8 +19556,6 @@ ram_mem_amulet: [
       else if (id === "shield") raiseShield();
       else if (id === "amulet") thunderBurst();
       else if (id === "blast" || id === "heavy") fireBlast(id);
-      else if (id === "fireball") fireBall();
-      else if (id === "smoke") puffSmoke();
       else if (id === "plasma") ((d.plasma = 0.3), swingItem("sword"));
       else if (id === "disc") throwDisc();
     }
@@ -20657,24 +19702,6 @@ ram_mem_amulet: [
         D.boom(),
         ne(d.x + te[0] * 14, d.y - 8, 8, ["#ffe066", "#ff9a3d", "#ffffff"], 24));
     }
-    function fireBall() {
-      if (!ownedItem("fireball") || itemLeft("fireball") > 0) return;
-      let te = Ne[d.dir];
-      (Oe.push({
-        x: d.x + te[0] * 10,
-        y: d.y - 8 + te[1] * 8,
-        vx: te[0] * 220,
-        vy: te[1] * 220,
-        t: 0,
-        kind: "fireball",
-        dir: d.dir,
-      }),
-        spend("fireball", 0.4),
-        (d.swingKind = ""),
-        (d.atk = 0.12),
-        D.fire(),
-        ne(d.x + te[0] * 12, d.y - 8, 8, ["#fff6c0", "#ff9a3d", "#d8323a"], 20));
-    }
     function fireRay() {
       if (!d.items.raygun || itemLeft("raygun") > 0) return;
       let te = Ne[d.dir];
@@ -20692,37 +19719,9 @@ ram_mem_amulet: [
         (d.atk = 0.12),
         D.ray());
     }
-    function fireArcReady() {
-      return A.story === "skippy" && Z("tale_ronin") && Z("fireball_got");
-    }
-    function launchFireArc() {
-      if (!fireArcReady()) return;
-      if (d.hp < d.maxHp) {
-        (d.arcNote || 0) <= 0 && (Q("FULL LIFE SENDS THE FIRE ARC.", 1.4), (d.arcNote = 2.4));
-        return;
-      }
-      if ((d.arcCd || 0) > 0) return;
-      let C = Ne[d.dir];
-      (D.fire(),
-        Oe.push({
-          x: d.x + C[0] * 14,
-          y: d.y - 10 + C[1] * 10,
-          vx: C[0] * 220,
-          vy: C[1] * 220,
-          t: 0,
-          kind: "firearc",
-          dir: d.dir,
-          trail: [],
-        }),
-        (d.arcCd = 0.42));
-    }
     function swingItem(id) {
       if (itemLeft(id) > 0) return;
       ((d.swingKind = "melee"), (d.atk = 0.26), (ft = []), (it = !1), D.swing(), spend(id, 0.26));
-      if (id === "sword" && fireArcReady()) {
-        launchFireArc();
-        return;
-      }
       if (id === "sword" && d.hp >= d.maxHp && (d.beamCd || 0) <= 0) {
         let C = Ne[d.dir];
         (D.fire(),
@@ -20739,7 +19738,7 @@ ram_mem_amulet: [
       }
     }
     function isMelee(id) {
-      return id === "baton" || id === "sword" || id === "hatchet" || id === "axe" || id === "plasma" || id === "katana";
+      return id === "baton" || id === "sword" || id === "hatchet" || id === "axe" || id === "plasma";
     }
     function rosItemOk(id) {
       return !!(id && id !== "lasers" && id !== "strike" && !isMelee(id) && ownedItem(id));
@@ -20749,11 +19748,9 @@ ram_mem_amulet: [
       let ids =
         A.story === "ramshackle"
           ? ["axe", "hatchet"]
-          :         A.story === "drill"
+          : A.story === "drill"
             ? []
-            : A.story === "ronin"
-              ? ["katana"]
-              : ["plasma", "axe", "sword", "hatchet", "baton"];
+            : ["plasma", "axe", "sword", "hatchet", "baton"];
       return ids.filter((id) => ownedItem(id));
     }
     function ownedGear() {
@@ -20764,9 +19761,7 @@ ram_mem_amulet: [
             ? ["shield", "amulet"]
             : A.story === "drill"
               ? ["blast"]
-              : A.story === "ronin"
-                ? []
-                : ["raygun", "bow", "missile", "lasso", "heavy", "disc", "blast"];
+              : ["raygun", "bow", "missile", "lasso", "heavy", "disc", "blast"];
       return ids.filter((id) => ownedItem(id) && !isMelee(id));
     }
     function ownedWeapons() {
@@ -20777,15 +19772,12 @@ ram_mem_amulet: [
     }
     function meleeNow() {
       if (A.story === "ros") return "";
-      if (A.story === "ronin") return "katana";
       if (isMelee(d.melee) && ownedItem(d.melee)) return d.melee;
       if (isMelee(d.wep) && ownedItem(d.wep)) return d.wep;
       let list = ownedMelee();
       return list.length ? list[0] : "";
     }
     function heldItem() {
-      syncFireArc();
-      if (A.story === "ronin") return "";
       if (A.story === "ros") {
         if (d.tool && !isMelee(d.tool) && ownedItem(d.tool)) return d.tool;
         if (d.sec && !isMelee(d.sec) && ownedItem(d.sec)) return d.sec;
@@ -20807,10 +19799,6 @@ ram_mem_amulet: [
       return heldItem();
     }
     function settleHands() {
-      if (A.story === "ronin") {
-        ((d.melee = "katana"), (d.wep = "katana"), (d.pri = ""), (d.sec = ""), (d.tool = ""), (d.act = ""));
-        return;
-      }
       let melee = "";
       if (isMelee(d.melee) && ownedItem(d.melee)) melee = d.melee;
       else if (isMelee(d.wep) && ownedItem(d.wep)) melee = d.wep;
@@ -20867,26 +19855,8 @@ ram_mem_amulet: [
       d.swingKind = "melee";
       if (id === "axe") throwAxe();
       else if (id === "plasma") ((d.plasma = 0.3), swingItem("sword"));
-      else if (id === "katana") ((d.items.katana = !0), swingItem("sword"));
       else if (id === "baton" || id === "sword" || id === "hatchet") swingItem(id);
       else ((d.atk = 0.26), (ft = []), (it = !1), D.swing());
-    }
-    function puffSmoke() {
-      if (!ownedItem("smoke") || itemLeft("smoke") > 0) return;
-      spend("smoke", 0.45);
-      D.tink();
-      ne(d.x, d.y - 8, 16, ["#d7dbe6", "#ffffff", "#9aa3b5"], 28);
-      for (let f of ce)
-        !f.dead && ae(f.x, f.y, d.x, d.y) < 42 && ((f.stun = Math.max(f.stun || 0, 1.1)), (f.flash = 0.2));
-    }
-    function armSmoke() {
-      d.items || (d.items = {});
-      ((d.items.smoke = !0), (ee.smoke_got = !0));
-      d.pri === "smoke" && (d.pri = "");
-      d.sec === "smoke" && (d.sec = "");
-      d.tool === "smoke" && (d.tool = "");
-      d.act === "smoke" && (d.act = "");
-      A.story === "ronin" && settleHands();
     }
     function cycleMelee() {
       if (A.story === "ros") return;
@@ -20900,7 +19870,6 @@ ram_mem_amulet: [
       ((d.melee = next), settleHands(), D.sel(), Q("ATTACK " + slotName(next)), xe());
     }
     function cycleTool() {
-      if (A.story === "ronin") return;
       let gear = ownedGear();
       if (!gear.length) {
         Q(A.story === "ros" ? "NO ITEM YET. THE ROPE LOCKER IS ON THE EAST WALL." : "NO ITEM YET.");
@@ -20934,10 +19903,6 @@ ram_mem_amulet: [
       ((d.sec = next), (d.tool = next), (d.act = next), D.sel(), Q(slotName(next)), xe());
     }
     function slotCombat(e) {
-      if (A.story === "ronin") {
-        U.attackE && d.roll <= 0 && d.atk <= 0 && swingMelee("katana");
-        return;
-      }
       let it = heldItem();
       if (it === "justice")
         if (U.item) d.charge = Math.min(1, (d.charge || 0) + e);
@@ -21138,18 +20103,7 @@ ram_mem_amulet: [
       (Ia.checkProofs = () => {
         Z("proof1") && Z("proof3") && Z("truce") && (ee.ros_ready = !0);
       }),
-      (Ia.taleYes = () => taleYes()),
-      (Ia.pixelate = () => {
-        A.pixelT = 1.15;
-      }),
-      (Ia.sealBurst = () => {
-        ((A.flash = 0.7),
-          (A.shake = 0.45),
-          D.shard(),
-          ne(d.x, d.y - 12, 36, ["#fff6c0", "#ffe080", "#ffffff", "#ff9a3d", "#7ad0ff"], 80));
-      }),
-      (Ia.throughRonin = () => throughRonin()),
-      (Ia.armSmoke = () => armSmoke());
+      (Ia.taleYes = () => taleYes());
     Le.shadowd = {
       init: () => {
         ((ee.shadow_nocont = !0),
@@ -21190,118 +20144,6 @@ ram_mem_amulet: [
         });
       },
     };
-    function roninBossStep(e, speed, reach, cd) {
-      let ang = Math.atan2(d.y - r.y, d.x - r.x);
-      r.swing > 0 && (r.swing -= e);
-      r.eyeT -= e;
-      let dist = ae(d.x, d.y, r.x, r.y);
-      if (dist > reach) {
-        r.x += Math.cos(ang) * speed * e;
-        r.y += Math.sin(ang) * speed * e;
-      } else if (r.eyeT <= 0) {
-        ((r.swing = 0.26), (r.eyeT = cd));
-        dist < reach + 8 && be(1, r.x, r.y);
-      }
-      r.x = Ee(r.x, p(2.2), p(15.6));
-      r.y = Ee(r.y, p(2.4), p(9.2));
-    }
-    Le.rnshadow = {
-      init: () => {
-        ((r.hp = r.max = 8),
-          (r.x = p(11)),
-          (r.y = p(5)),
-          (r.eyeT = 0.7),
-          (r.swing = 0));
-      },
-      upd: (e) => {
-        roninBossStep(e, 52, 30, 0.85);
-      },
-      parts: (e) => {
-        e.push([r.x, r.y - 8, 14, 1, 0]);
-      },
-      hit: () => {
-        Fe(1);
-      },
-      draw: (e, a, t) => {
-        e.push({
-          y: r.y,
-          f: () => {
-            let x = a(r.x),
-              y = t(r.y),
-              ang = r.swing > 0 ? -0.6 + (0.26 - r.swing) * 8 : -1.1;
-            (drawCanonBoard(x, y, 3, 1, !0),
-              Aa("shadow", x, y - 2, 3, r.swing > 0 ? 1 : 0, 1),
-              (n.strokeStyle = "#c5ccd8"),
-              (n.lineWidth = 2),
-              n.beginPath(),
-              n.moveTo(x + 8, y - 16),
-              n.lineTo(x + 8 + Math.cos(ang) * 18, y - 16 + Math.sin(ang) * 18),
-              n.stroke(),
-              (n.strokeStyle = "#f4f7fb"),
-              (n.lineWidth = 1),
-              n.beginPath(),
-              n.moveTo(x + 8 + Math.cos(ang) * 6, y - 16 + Math.sin(ang) * 6),
-              n.lineTo(x + 8 + Math.cos(ang) * 18, y - 16 + Math.sin(ang) * 18),
-              n.stroke());
-          },
-        });
-      },
-    };
-    Le.rnkal = {
-      init: () => {
-        ((r.hp = r.max = 10),
-          (r.x = p(11)),
-          (r.y = p(5)),
-          (r.eyeT = 0.9),
-          (r.swing = 0));
-      },
-      upd: (e) => {
-        roninBossStep(e, 36, 36, 1.05);
-        if (r.eyeT < 0.2 && Math.random() < 0.04) {
-          let ang = Math.atan2(d.y - r.y, d.x - r.x);
-          Oe.push({
-            x: r.x,
-            y: r.y - 10,
-            vx: Math.cos(ang) * 80,
-            vy: Math.sin(ang) * 80,
-            t: 0,
-            kind: "stun",
-            col: "#e8b830",
-            dir: 0,
-          });
-        }
-      },
-      parts: (e) => {
-        e.push([r.x, r.y - 16, 18, 1, 0]);
-      },
-      hit: () => {
-        Fe(1);
-      },
-      draw: (e, a, t) => {
-        e.push({
-          y: r.y,
-          f: () => {
-            let x = a(r.x),
-              y = t(r.y);
-            (drawCanonBoard(x, y + 2, 2, 2, !0),
-              I(x - 9, y - 12, 7, 12, "#e6e8ec"),
-              I(x + 2, y - 12, 7, 12, "#e6e8ec"),
-              I(x - 14, y - 32, 28, 20, "#f4f6fa"),
-              I(x - 14, y - 32, 28, 4, "#e8b830"),
-              I(x - 5, y - 24, 10, 7, "#e8b830"),
-              I(x - 20, y - 30, 7, 16, "#d0d4dc"),
-              I(x + 13, y - 30, 7, 16, "#d0d4dc"),
-              I(x - 1, y - 22, 3, 3, "#fff6c0"),
-              R(n, x, y - 42, 9, 9, "#d6dae0"),
-              R(n, x, y - 44, 7, 6, "#ffffff"),
-              R(n, x - 4, y - 40, 2.2, 1.5, "#f7a8d8"),
-              R(n, x + 4, y - 40, 2.2, 1.5, "#f7a8d8"),
-              I(x - 6, y - 45, 4, 2, "#1a1a22"),
-              I(x + 2, y - 45, 4, 2, "#1a1a22"));
-          },
-        });
-      },
-    };
     function ga() {
       return A.story === "ros"
         ? "ros"
@@ -21309,11 +20151,9 @@ ram_mem_amulet: [
           ? "ramshackle"
           : A.story === "drill"
             ? "drill"
-            : A.story === "ronin"
-              ? "ronin"
-              : Z("hardened")
-                ? "skippy2"
-                : "skippy";
+            : Z("hardened")
+              ? "skippy2"
+              : "skippy";
     }
     ((Ia.gate = () => {
       Z("cgate_open") ||
@@ -21334,18 +20174,8 @@ ram_mem_amulet: [
           (Ae = null),
           (q = null));
       }),
-      (Ia.bedSit = () => {
-        ((d.sit = !0), (d.dir = 1));
-      }),
-      (Ia.armDream = () => {
-        ((ee.dl_called = !0),
-          (ee.dl_blocked = !1),
-          (ee.dl_arrive_said = !1),
-          (ee.dl_ronin = !1));
-      }),
       (Ia.toDreamland = () => {
         ((ee.dl_left = !0),
-          (ee.dl_called = !0),
           (ee.oe_dl_yard = !0),
           (d.sit = !1),
           ba("dl_yard", 10, 13, 1));
@@ -21353,7 +20183,6 @@ ram_mem_amulet: [
       (Ia.fromDreamland = () => {
         ((ee.dl_left = !0),
           (ee.dl_ronin = !0),
-          (ee.dl_done = !0),
           (ee.oe_home = !0),
           (d.sit = !1),
           ba("home", 8.2, 8.4, 3));
@@ -22170,8 +20999,6 @@ ram_mem_amulet: [
     function drawSlotMark(id, x) {
       if (id === "bomb") (I(x + 5, 8, 6, 6, "#2a241c"), I(x + 7, 5, 2, 3, "#ff9a3d"));
       if (id === "justice") I(x + 4, 8, 8, 2, "#fff6c0");
-      if (id === "katana") (I(x + 3, 10, 12, 2, "#ff9a3d"), I(x + 5, 8, 8, 2, "#ffe066"), I(x + 8, 6, 2, 2, "#ffffff"));
-      if (id === "smoke") (I(x + 4, 8, 3, 3, "#d7dbe6"), I(x + 8, 6, 4, 4, "#ffffff"), I(x + 6, 11, 3, 3, "#9aa3b5"));
       let cool = coolFrac(id);
       cool > 0 &&
         (I(x, 20, 16, 2, "#3a2a20"),
@@ -22181,7 +21008,7 @@ ram_mem_amulet: [
       let spell = (d.spell === "ward" ? "WARD" : "LANTERN") + ((d.ward || 0) ? " " + d.ward : ""),
         bits = [{ id: "bar", x: 4, y: 24, w: 48, h: 5 }],
         x = 56;
-      if (!dn() && A.story !== "ronin") {
+      if (!dn()) {
         bits.push({ id: "spell", x, y: 24, w: spell.length * 6, h: 8, text: spell });
         x += spell.length * 6 + 8;
       }
@@ -22193,33 +21020,19 @@ ram_mem_amulet: [
         bits.push({ id: "star", x, y: 24, w: 30, h: 8, text: "STARS" });
         x += 38;
       }
-      if (A.story === "ronin") {
-        let xl = "X KATANA",
-          sm = Z("smoke_got") ? "SMOKE OK" : "SMOKE",
-          sx = Math.max(x, 132);
-        bits.push({ id: "xname", x: sx, y: 24, w: xl.length * 6, h: 8, text: xl });
-        bits.push({ id: "smoke", x: sx + xl.length * 6 + 8, y: 24, w: sm.length * 6, h: 8, text: sm });
-      } else if (slotsOn()) {
+      if (slotsOn()) {
         let atkId = A.story === "ros" ? weaponNow() : meleeNow(),
-          labels = [];
-        fireArcReady() && labels.push({ id: "arc", text: d.hp >= d.maxHp ? "FIRE ARC" : "FULL LIFE" });
-        labels.push({ id: "xname", text: "X " + (atkId ? slotName(atkId, !0) : "STRIKE") });
-        labels.push({ id: "zname", text: "Z " + (heldItem() ? slotName(heldItem(), !0) : "NONE") });
-        let cursor = x,
-          cap = 308,
-          need = 0;
-        for (let lab of labels) need += lab.text.length * 6 + 8;
-        if (cursor + need > cap) {
-          let star = -1;
-          for (let i = 0; i < bits.length; i++) bits[i].id === "star" && (star = i);
-          star >= 0 && ((cursor = bits[star].x), bits.splice(star, 1));
+          xl = "X " + (atkId ? slotName(atkId, !0) : "STRIKE"),
+          zl = "Z " + (heldItem() ? slotName(heldItem(), !0) : "NONE"),
+          sx = Math.max(x, 132),
+          cap = 246,
+          gap = 10;
+        while (sx + (xl.length + zl.length) * 6 + gap > cap && xl.length + zl.length > 6) {
+          if (xl.length >= zl.length && xl.length > 3) xl = xl.slice(0, -1);
+          else zl = zl.slice(0, -1);
         }
-        for (let lab of labels) {
-          let w = lab.text.length * 6;
-          if (cursor + w > cap) break;
-          bits.push({ id: lab.id, x: cursor, y: 24, w: w, h: 8, text: lab.text });
-          cursor += w + 8;
-        }
+        bits.push({ id: "xname", x: sx, y: 24, w: xl.length * 6, h: 8, text: xl });
+        bits.push({ id: "zname", x: sx + xl.length * 6 + gap, y: 24, w: zl.length * 6, h: 8, text: zl });
       }
       return bits;
     }
@@ -22257,7 +21070,7 @@ ram_mem_amulet: [
             bit.text,
             bit.x,
             bit.y,
-            bit.id === "zname" ? "#4ff0ff" : bit.id === "xname" || bit.id === "arc" ? "#ffe0a0" : bit.id === "smoke" ? "#fff6c0" : bit.id === "star" ? "#c9a0ff" : "#ff9ae8",
+            bit.id === "zname" ? "#4ff0ff" : bit.id === "xname" ? "#ffe0a0" : bit.id === "star" ? "#c9a0ff" : "#ff9ae8",
             1,
             "",
             "#000",
@@ -22335,7 +21148,6 @@ ram_mem_amulet: [
         d.pieces && I(92, 20, 2, 2, "#8ae878");
       }
       dn() ||
-        A.story === "ronin" ||
         (I(4, 24, 48, 5, "#2a1848"),
         I(4, 24, Math.max(0, Math.floor(48 * ((d.magic || 0) / (d.magicMax || 8)))), 5, "#c060ff"),
         I(4, 24, 48, 1, "#ff9ae8"));
@@ -22349,9 +21161,7 @@ ram_mem_amulet: [
           s && O.icon[s] && n.drawImage(O.icon[s], t + 1, 4),
           v(n, i, t + 13, 15, "#ffffff", 1, "", X));
       };
-      (A.story === "ronin"
-        ? (a(96, "X", "katana"), drawSlotMark("katana", 96), paintCooldown(document.querySelector("[data-b=attack]"), "katana"))
-        : slotsOn()
+      (slotsOn()
         ? (a(96, "X", itemIcon(weaponNow())), a(118, "Z", itemIcon(toolNow())), drawSlotHud())
         : (a(96, "X", Rs()),
           a(118, "Z", A.story === "ros" ? rosActIcon() : bs()),
@@ -22363,7 +21173,7 @@ ram_mem_amulet: [
               (I(140 + s * 10, 12, 8, 8, on ? "#ffcc33" : "#3a2a20"),
                 I(142 + s * 10, 14, 4, 4, on ? "#fff6c0" : "#1a140c"));
             }))
-            : A.story === "ramshackle" || A.story === "ronin"
+            : A.story === "ramshackle"
               ? void 0
               : (n.drawImage(O.icon.coin, 140, 4),
             v(n, String(d.coins).padStart(3, "0"), 154, 9, A.story === "skippy" ? "#ff9ae8" : "#ffe070", 1, "", ""),
@@ -22394,7 +21204,7 @@ ram_mem_amulet: [
     }
     function drawRamProp(f, E, i, s) {
       let ks = { tent: 1, wheel: 1, dome: 1, rover: 1, arch: 1, glitch: 1, mirror: 1, booth: 1, pad: 1 };
-      if (!ks[f.k] || (f.k === "booth" && !f.c)) return !1;
+      if (!ks[f.k]) return !1;
       let c = i(p(f.x)),
         S = s(p(f.y)),
         col = f.c || "#ff4fd8";
@@ -22483,7 +21293,6 @@ ram_mem_amulet: [
         a = Math.round(he.x + e),
         t = Math.round(he.y);
       es(a, t);
-      w && (w.id === "rn_torch" || w.id === "rn_seal") && drawVoidSky();
       let i = (f) => f - a,
         s = (f) => f - t + 24,
         E = [];
@@ -22575,14 +21384,6 @@ ram_mem_amulet: [
                   R(n, c + 4, S - 1, 1.4, 1.4, "#041018"));
               },
             });
-          } else if (
-            f.k === "gtorch" ||
-            f.k === "brazier" ||
-            f.k === "scroll" ||
-            f.k === "booth" ||
-            f.k === "speaker"
-          ) {
-            drawRoninProp(f, E, i, s);
           } else if (f.k === "portal" && !f.label) {
             let c = i(p(f.x)),
               S = s(p(f.y));
@@ -22749,21 +21550,16 @@ ram_mem_amulet: [
                 n.globalAlpha = 1;
               } else if (f.id === "nuke") drawNukeWorld(i(f.x), s(f.y) + c);
               else {
-                (boardUnder(f.look || f.id) || (roninTaleRoom() && taleRider(f.look || f.id))) &&
+                ridingNpc(f.look || f.id) &&
                   drawCanonBoard(i(f.x), s(f.y) + c, f.dir, f.id === "jazz" ? 3 : f.id === "x_lane" ? 2 : 1, !0);
                 Aa(
                   f.look || f.id,
                   i(f.x),
-                  s(f.y) + c - (boardUnder(f.look || f.id) || (roninTaleRoom() && taleRider(f.look || f.id)) ? 2 : 0),
+                  s(f.y) + c - (ridingNpc(f.look || f.id) ? 2 : 0),
                   f.dir,
                   Math.floor(A.t * 1.5 + f.x) % 2 && f.mv ? 1 : 0,
                   y,
                 );
-                w.id === "rn_thanks" &&
-                  (f.look || f.id) === "ronin" &&
-                  (R(n, i(f.x) + 8, s(f.y) + c - 16, 5, 5, "#ff9a3d"),
-                  R(n, i(f.x) + 8, s(f.y) + c - 17, 3, 3, "#ffe066"),
-                  R(n, i(f.x) + 7, s(f.y) + c - 18, 1.4, 1.4, "#ffffff"));
               }
               if (c < -2)
                 for (let N = 0; N < 2; N++)
@@ -22831,16 +21627,14 @@ ram_mem_amulet: [
           E.push({
             y: _.y,
             f: () => {
-              let ride = boardUnder(_.id);
               (Je(i(_.x), s(_.y) + 1, 6),
-                ride && drawCanonBoard(i(_.x), s(_.y), _.dir, 1, !1),
                 _.dir === 1 && un(i, s),
                 _.id === "nuke"
                   ? drawNukeWorld(i(_.x), s(_.y))
                   : Aa(
                       _.id,
                       i(_.x),
-                      s(_.y) - (ride ? 2 : 0),
+                      s(_.y),
                       _.dir,
                       _.swing > 0 ? 2 : Math.floor(_.walkT * 7) % 2,
                       1,
@@ -23123,7 +21917,7 @@ ram_mem_amulet: [
       n.drawImage(O.icon[id], Math.round(e + dir[0] * 10 - 8), Math.round(a - 16 + dir[1] * 6));
     }
     function ns(e, a) {
-      if (d.inv > 0 && !talkOpen() && d.roll <= 0 && Math.floor(A.t * 14) % 2 && d.fall <= 0)
+      if (d.inv > 0 && d.roll <= 0 && Math.floor(A.t * 14) % 2 && d.fall <= 0)
         return;
       if (d.sit) {
         Aa(ga(), e, a - 4, 1, 0, 1);
@@ -23200,18 +21994,6 @@ ram_mem_amulet: [
             (d.boardDash || 0) > 0 || !!d.moving || !!(w && w.surf),
           ),
         Aa(ga(), e, a - (hasSpaceBoard() ? 2 : 0), d.dir, (d.boardDash || 0) > 0 ? 1 : t, 1),
-        A.story === "ronin" &&
-          (d.moving || d.atk > 0) &&
-          Math.random() < 0.7 &&
-          oe(
-            d.x - (Ne[d.dir][0] || 0) * 6,
-            d.y + 2,
-            -(Ne[d.dir][0] || 0) * 16,
-            -14,
-            0.32,
-            Math.random() < 0.5 ? "#ff9a3d" : "#ffe066",
-            2,
-          ),
         drawVisorAt(e, a),
         drawCompanion(e, a),
         drawHeldAxe(e, a),
@@ -23244,28 +22026,6 @@ ram_mem_amulet: [
           n.fillRect(Math.round(e - 15), Math.round(a - 34), 6, 5),
           n.fillRect(Math.round(e + 9), Math.round(a - 34), 6, 5),
           n.drawImage(O.icon.heavy, Math.round(e - 14), Math.round(a - 48), 28, 28);
-      } else if (d.hold === "firearc" && d.holdT > 0) {
-        (n.save(),
-          n.translate(e, a - 42),
-          (n.strokeStyle = "#fff6c0"),
-          (n.lineWidth = 3),
-          n.beginPath(),
-          n.arc(0, 0, 11, -2.5, -0.64),
-          n.stroke(),
-          (n.strokeStyle = "#ff3a12"),
-          (n.lineWidth = 2),
-          n.beginPath(),
-          n.arc(0, 2, 8, -2.4, -0.74),
-          n.stroke(),
-          (n.fillStyle = "#ffe066"),
-          n.beginPath(),
-          n.arc(8, -6, 2, 0, 6.283),
-          n.fill(),
-          n.restore());
-      } else if (d.hold === "fireball" && d.holdT > 0) {
-        (R(n, e, a - 44, 7, 7, "#ff9a3d"),
-          R(n, e, a - 46, 4, 4, "#ffe066"),
-          R(n, e - 1, a - 48, 2, 2, "#ffffff"));
       } else if (d.hold && d.holdT > 0) {
         let c = O.icon[d.hold] || O.icon.coin;
         (n.drawImage(c, e - 8, a - 46),
@@ -23547,28 +22307,21 @@ ram_mem_amulet: [
       return noteInk(kind || "runner", { box: box, lines: ink });
     }
     function drawObjectives() {
-      A.objShown = "";
-      if (!w || A.paused || q || ue || A.choice || A.state !== "play") return;
-      let near = nearPortalLabel();
-      A.portalHint = near || "";
-      let text = near ? "PORTAL: " + near : "";
-      if (!text)
-        A.story === "ros" && !A.ev
-          ? (text = rosObjective())
-          : A.story === "ramshackle"
-            ? (text = ramObjective())
-            : A.story === "drill" && !A.radioInk
-              ? (text = dsObjective())
-              : A.story === "ronin"
-                ? (text = rnObjective())
-                : A.story === "skippy" && !A.choice && (text = skippyObjective());
+      if (!w || A.paused || q || A.state !== "play") return;
+      let text = "";
+      A.story === "ros" && !A.ev
+        ? (text = rosObjective())
+        : A.story === "ramshackle"
+          ? (text = ramObjective())
+          : A.story === "drill" && !A.radioInk
+            ? (text = dsObjective())
+            : A.story === "skippy" && !A.choice && (text = skippyObjective());
       if (!text) return;
       let floor = A.runnerFloor == null ? 216 : A.runnerFloor,
         y = Math.min(208, floor - 10);
       if (A.savedInk && A.savedInk.box && y < A.savedInk.box.y + A.savedInk.box.h && y + 8 > A.savedInk.box.y)
         y = A.savedInk.box.y - 10;
       y < 36 && (y = 36);
-      A.objShown = text;
       drawCrisp(text, 160, y, "#ffe0a0", "center");
     }
     function drawSentences(parts, cx, cy, maxW, color, kind) {
@@ -23916,7 +22669,7 @@ ram_mem_amulet: [
       let e = A.t;
       (v(n, "SPACE RIDERS", 160, 14, "#ff4fd8", 3, "center", "#2a0a3a"),
         v(n, "SKIPPY'S QUEST", 160, 42, "#ffcc33", 2, "center", "#2a0a3a"),
-        v(n, window.__SQ_BUILD || "b50", 316, 208, "#8a8aa8", 1, "right", "#2a0a3a"));
+        v(n, window.__SQ_BUILD || "b47", 316, 208, "#8a8aa8", 1, "right", "#2a0a3a"));
       let a = (s, E, f, c, S) => {
         let y = Ue(s, S, 0);
         n.drawImage(
@@ -24426,10 +23179,9 @@ ram_mem_amulet: [
         armed = !!(weaponNow() || toolNow() === "shield");
       ((root.dataset.touch = mode),
         (root.dataset.race = A.race && A.race.phase === "done" ? "done" : "run"),
-        (root.dataset.item = A.story === "ronin" ? "0" : "1"),
-        (root.dataset.itemon = mode === "play" && A.story !== "ronin" && toolNow() ? "1" : "0"),
-        (root.dataset.swap =
-          A.story === "ronin" ? "0" : mode === "play" && ownedTools().filter((id) => id !== weaponNow()).length > 1 ? "1" : "0"),
+        (root.dataset.item = "1"),
+        (root.dataset.itemon = mode === "play" && toolNow() ? "1" : "0"),
+        (root.dataset.swap = mode === "play" && ownedTools().filter((id) => id !== weaponNow()).length > 1 ? "1" : "0"),
         (root.dataset.talk = "1"),
         (root.dataset.actlabel = face.label),
         (root.dataset.acton = mode === "play" && face.on ? "1" : "0"),
@@ -24569,7 +23321,6 @@ ram_mem_amulet: [
         A.toastInk = drawRunner([A.toast], "#4ff0ff", "toast");
       A.saveT > 0 && placeSaved();
       drawObjectives();
-      A.pixelT > 0 && drawPixelate();
       if (
         (A.paused && is(),
         A.fade > 0.001 &&
@@ -25175,118 +23926,6 @@ ram_mem_amulet: [
                 ? "#7a4a22"
                 : "";
     }
-    function drawVoidSky() {
-      I(0, 24, 320, 200, "#10182e");
-      for (let i = 0; i < 60; i++) {
-        let x = (i * 47 + (i % 5) * 3) % 320,
-          y = 28 + ((i * 31) % 176);
-        I(x, y, i % 7 === 0 ? 2 : 1, i % 7 === 0 ? 2 : 1, i % 3 === 0 ? "#ffe9b0" : "#d7e6ff");
-      }
-      ((n.fillStyle = "rgba(90,140,190,0.18)"),
-        n.beginPath(),
-        n.ellipse(160, 150, 110, 28, 0, 0, 6.283),
-        n.fill());
-    }
-    function paintPlaque(x, y, text) {
-      let b = String(text || "").toUpperCase(),
-        g = Math.max(12, b.length * 6 - 1),
-        V = Math.round(x - g / 2),
-        j = Math.round(y);
-      (I(Math.round(x) - 1, j - 14, 2, 14, "#5a3218"),
-        I(V - 3, j - 2, g + 6, 12, "#3a2414"),
-        I(V - 2, j - 1, g + 4, 10, "#e6c98a"),
-        I(V - 2, j - 1, g + 4, 1, "#fff1c8"),
-        (n.fillStyle = "#2a160c"));
-      for (let G = 0; G < b.length; G++) {
-        let se = Dt[b[G]] || Dt[" "];
-        if (!se) continue;
-        for (let D = 0; D < 7; D++) {
-          let Te = se[D];
-          if (!Te) continue;
-          for (let $ = 0; $ < 5; $++) Te & (16 >> $) && n.fillRect(V + G * 6 + $, j + D, 1, 1);
-        }
-      }
-    }
-    function drawRoninProp(f, E, i, s) {
-      let c = i(p(f.x)),
-        S = s(p(f.y));
-      E.push({
-        y: p(f.y),
-        f: () => {
-          if (f.k === "brazier") {
-            (I(c - 6, S - 2, 12, 6, "#5a3218"),
-              I(c - 4, S - 4, 8, 4, "#3a2414"),
-              R(n, c, S - 10, 5, 7, "#ff9a3d"),
-              R(n, c, S - 14, 3, 5, "#ffe066"),
-              R(n, c, S - 16, 1.4, 2, "#ffffff"));
-          } else if (f.k === "booth") {
-            let word = "SUPERNOVA",
-              tw = word.length * 6;
-            (I(c - 36, S - 8, 72, 20, "#12081c"),
-              I(c - 34, S - 34, 68, 28, "#1a0a28"),
-              I(c - 32, S - 32, 64, 5, Math.floor(A.t * 6) % 2 ? "#ff4fd8" : "#4ff0ff"),
-              I(c - tw / 2 - 2, S - 24, tw + 4, 11, "#0a0614"),
-              I(c - 34, S - 12, 8, 3, "#b44dff"),
-              I(c - 20, S - 2, 12, 4, "#4ff0ff"),
-              I(c - 4, S - 2, 12, 4, "#ffe066"),
-              I(c + 12, S - 2, 12, 4, "#ff4fd8"),
-              (n.fillStyle = "#ffe066"));
-            for (let G = 0; G < word.length; G++) {
-              let se = Dt[word[G]] || Dt[" "];
-              if (!se) continue;
-              for (let D = 0; D < 7; D++) {
-                let Te = se[D];
-                if (!Te) continue;
-                for (let $ = 0; $ < 5; $++)
-                  Te & (16 >> $) &&
-                    n.fillRect(Math.round(c - tw / 2 + G * 6 + $), Math.round(S - 22 + D), 1, 1);
-              }
-            }
-          } else if (f.k === "speaker") {
-            (I(c - 8, S - 28, 16, 32, "#16161c"),
-              I(c - 6, S - 26, 12, 12, "#2a2a32"),
-              I(c - 6, S - 10, 12, 10, "#2a2a32"),
-              R(n, c, S - 20, 4, 4, "#ff4fd8"),
-              R(n, c, S - 5, 3, 3, "#4ff0ff"),
-              I(c - 8, S + 4, 16, 4, "#0a0a10"));
-          } else if (f.k === "scroll") {
-            (I(c - 10, S - 8, 20, 14, "#5a3218"),
-              I(c - 8, S - 12, 16, 14, "#f4efe2"),
-              I(c - 6, S - 9, 12, 1, "#c45a38"),
-              I(c - 6, S - 6, 8, 1, "#2a1818"),
-              I(c - 6, S - 3, 10, 1, "#2a1818"),
-              R(n, c, S - 6, 3, 3, "#d8323a"));
-          } else {
-            (I(c - 4, S - 70, 8, 78, "#6a3a20"),
-              I(c - 6, S - 78, 12, 10, "#4a2814"),
-              R(n, c, S - 100, 22, 28, "#ff6a1a"),
-              R(n, c, S - 112, 14, 20, "#ffe066"),
-              R(n, c, S - 122, 7, 12, "#fff6c0"),
-              R(n, c - 4, S - 108, 3, 3, "#ffffff"),
-              (n.fillStyle = "rgba(255,160,60,0.28)"),
-              n.beginPath(),
-              n.ellipse(c, S - 20, 48, 16, 0, 0, 6.283),
-              n.fill());
-          }
-        },
-      });
-    }
-    function drawPixelate() {
-      let step = 6,
-        img;
-      try {
-        img = n.getImageData(0, 0, 320, 224);
-      } catch (e) {
-        return;
-      }
-      let data = img.data;
-      for (let y = 0; y < 224; y += step)
-        for (let x = 0; x < 320; x += step) {
-          let o = (y * 320 + x) * 4;
-          ((n.fillStyle = "rgb(" + data[o] + "," + data[o + 1] + "," + data[o + 2] + ")"),
-            n.fillRect(x, y, step, step));
-        }
-    }
     function ms(e, a, t) {
       let i = a(p(e.x)),
         s = t(p(e.y)),
@@ -25302,7 +23941,6 @@ ram_mem_amulet: [
           n.beginPath(),
           n.ellipse(i, s, 6 + c * 3, 3 + c * 1.4, 0, 0, 6.283),
           n.stroke());
-      w && w.id === "cosmos" && e.label && paintPlaque(i, s + 18, e.label);
       if (
         (!f &&
           Math.random() < 0.4 &&
@@ -25478,7 +24116,7 @@ ram_mem_amulet: [
           n.stroke());
     }
     function Ss(e, a) {
-      if (!(d.atk > 0 && d.arrowCd < 0.2 && (d.items.sword || d.items.katana || meleeNow() === "katana"))) return !1;
+      if (!(d.atk > 0 && d.arrowCd < 0.2 && d.items.sword)) return !1;
       let t = Ne[d.dir],
         i = 1 - d.atk / 0.26,
         E = [Math.PI / 2, -Math.PI / 2, Math.PI, 0][d.dir] - 1.3 + i * 2.6,
@@ -25560,53 +24198,6 @@ ram_mem_amulet: [
               "#ff9a3d",
               2,
             ),
-          !0
-        );
-      }
-      if (e.kind === "firearc") {
-        let ang = Math.atan2(e.vy, e.vx) || 0,
-          ox = a - e.x,
-          oy = t - e.y,
-          trail = e.trail || [];
-        n.save();
-        for (let i = 0; i < trail.length; i += 2) {
-          let k = i / Math.max(2, trail.length);
-          n.globalAlpha = 0.15 + k * 0.45;
-          n.fillStyle = i % 4 ? "#ff9a3d" : "#ffe066";
-          n.beginPath();
-          n.ellipse(ox + trail[i], oy + trail[i + 1], 7 - k * 3, 4, ang, 0, 6.283);
-          n.fill();
-        }
-        n.globalAlpha = 0.55;
-        n.fillStyle = "#ff6a1a";
-        n.beginPath();
-        n.ellipse(a, t, 16, 9, ang, 0, 6.283);
-        n.fill();
-        n.globalAlpha = 1;
-        n.translate(a, t);
-        n.rotate(ang);
-        n.strokeStyle = "#fff6c0";
-        n.lineWidth = 3;
-        n.beginPath();
-        n.arc(2, 0, 11, -1.2, 1.2);
-        n.stroke();
-        n.strokeStyle = "#ff3a12";
-        n.lineWidth = 2;
-        n.beginPath();
-        n.arc(-2, 0, 8, -1.05, 1.05);
-        n.stroke();
-        n.fillStyle = "#ffffff";
-        n.beginPath();
-        n.arc(9, 0, 2.2, 0, 6.283);
-        n.fill();
-        n.restore();
-        return !0;
-      }
-      if (e.kind === "fireball") {
-        return (
-          R(n, a, t, 5, 5, "#ff9a3d"),
-          R(n, a, t, 3, 3, "#ffe066"),
-          R(n, a - 1, t - 1, 1.4, 1.4, "#ffffff"),
           !0
         );
       }
@@ -27079,16 +25670,7 @@ ram_mem_amulet: [
         worldInk: () => (A.worldInk || []).map((w) => ({ t: w.t, x: w.x, y: w.y })),
         cycleMelee: () => cycleMelee(),
         objective: () =>
-          A.story === "ros"
-            ? rosObjective()
-            : A.story === "ramshackle"
-              ? ramObjective()
-              : A.story === "drill"
-                ? dsObjective()
-                : A.story === "ronin"
-                  ? rnObjective()
-                  : skippyObjective(),
-        portalHint: () => nearPortalLabel(),
+          A.story === "ros" ? rosObjective() : A.story === "ramshackle" ? ramObjective() : A.story === "drill" ? dsObjective() : skippyObjective(),
         chapters: () => STORY_ROWS.map((r) => ({ id: r.id, status: chapterStatus(r.id), sub: rowSub(r), open: chapterMenuOpen(r) })),
         riderLog: () => riderLog(),
         gearTable: () => GEAR_TABLE,
@@ -27135,7 +25717,7 @@ ram_mem_amulet: [
           enterStory(id);
           return Bt();
         },
-        build: () => window.__SQ_BUILD || "b50",
+        build: () => window.__SQ_BUILD || "b47",
         chart: () => {
           let out = [];
           for (let id in Ie) {
@@ -27550,13 +26132,13 @@ function layout(){
     if(rows.style.display!=="none"){rows.style.display="none";rows.dataset.sig="";rows.innerHTML="";}
   }
   function cluster(limitLeft){
-    var S=56,A=74,G=10;
+    var K=window.__SQK||1,S=Math.round(56*K),A=Math.round((land?80:78)*K),G=10;
     var need=S+G+A+G+S, room=H-sat-sab-18;
-    if(need>room){G=6;A=66;S=56;}
+    if(need>room){G=6;A=Math.round(74*K);S=Math.round(52*K);}
     var right=W-sar-8, bottom=H-sab-12;
     function span(){return A+G+S;}
     if(limitLeft){
-      while(span()>right-limitLeft && A>64) A-=2;
+      while(span()>right-limitLeft && A>Math.round(S*1.3)) A-=2;
     }
     var item={w:S,h:S}, atk={w:A,h:A}, talk={w:S,h:S}, swap={w:S,h:S}, board={w:S,h:S};
     item.x=right-S;
@@ -27609,24 +26191,18 @@ function layout(){
     return;
   }
   if(mode==="play"||mode==="dialog"){
-    var box=placeGame(land?0:sat+56, 0, 0, 0, land?"mid":"top");
+    var LG=0,RG=0;if(land){var K2=window.__SQK||1;LG=Math.round(sal+118);RG=Math.round(sar+8+(80+10+56)*K2+6);}
+    var box=placeGame(land?0:sat+56, 0, LG, RG, land?"mid":"top");
     hideRows();
     var gutter=box.x+box.w+4;
-    var c=cluster(W-gutter>=130?gutter:0);
+    var c=cluster(land?gutter:(W-gutter>=130?gutter:0));
     if(by.roll) by.roll.dataset.b=R.dataset.rollact==="board"?"board":"roll";
     var actLabel=mode==="dialog"?"ACTION":(R.dataset.actlabel||"ACTION");
     var rollLabel=R.dataset.rolllabel||"ROLL";
-    if(R.dataset.item==="0"){
-      var slide=(c.item.x+c.item.w)-(c.atk.x+c.atk.w);
-      c.atk.x+=slide;
-      c.talk.x=c.atk.x+(c.atk.w-c.talk.w)/2;
-      c.board.x=c.atk.x+(c.atk.w-c.board.w)/2;
-    }else{
-      show(by.swap, c.swap.x, c.swap.y, c.swap.w, c.swap.h, "SWAP", R.dataset.swap!=="1");
-      show(by.item, c.item.x, c.item.y, c.item.w, c.item.h, "ITEM", mode==="play"&&R.dataset.itemon==="0");
-    }
+    show(by.swap, c.swap.x, c.swap.y, c.swap.w, c.swap.h, "SWAP", R.dataset.swap!=="1");
     show(by.talk, c.talk.x, c.talk.y, c.talk.w, c.talk.h, actLabel, mode==="play"&&R.dataset.acton==="0");
     show(by.attack, c.atk.x, c.atk.y, c.atk.w, c.atk.h, "ATTACK", mode==="play"&&R.dataset.attackon==="0");
+    show(by.item, c.item.x, c.item.y, c.item.w, c.item.h, "ITEM", mode==="play"&&R.dataset.itemon==="0");
     show(by.roll, c.board.x, c.board.y, c.board.w, c.board.h, rollLabel, false);
     var pauseS=48, gap=8, pauseX=sal+10, pauseY=sat+8;
     if(by.map) show(by.map, pauseX, pauseY, pauseS, pauseS, "PAUSE", false);
@@ -27653,12 +26229,12 @@ function layout(){
     var col=Math.min(260, Math.max(168, Math.round(W*0.3)));
     box=placeGame(pauseChrome?pauseTop:sat, sab, sal, col+sar);
     var rx=box.x+box.w+10, rw=Math.max(140, W-sar-8-rx);
-    var ry=sat+8+(backOn?56:0);
+    var gearOn=(mode==="title"||mode==="pause");var ry=sat+8+((backOn||gearOn)?58:0);
     placeRows(rx, ry, rw, H-sab-8-ry);
     if(backOn&&by.back) show(by.back, rx, sat+8, Math.min(rw, 140), 48, "BACK", false);
   }else{
     var rowsH=Math.min(H*0.5, Math.max(180, n*58+16));
-    box=placeGame(pauseChrome?pauseTop:sat+4, rowsH+sab, sal, sar);
+    var pGearTop=(mode==="title"||mode==="pause")?sat+60:sat+4;box=placeGame(Math.max(pauseChrome?pauseTop:0,pGearTop), rowsH+sab, sal, sar);
     var ry2=box.y+box.h+8;
     placeRows(12, backOn?ry2+56:ry2, W-24, H-sab-8-(backOn?ry2+56:ry2));
     if(backOn&&by.back) show(by.back, W-sar-12-120, ry2, 120, 48, "BACK", false);
@@ -27678,4 +26254,57 @@ var sh=document.getElementById("share");if(sh){var x=document.createElement("but
 document.addEventListener("touchmove",function(e){var t=e.target;if(!(t.closest&&t.closest("#prize,#share,#srml-rows")))e.preventDefault();},{passive:false});
 document.addEventListener("gesturestart",function(e){e.preventDefault();});
 })();</script>
+<!--SQ-PHONE 2026-11-24 (phone controls review): sideways game screen sized to fit the side gutters on every phone (zero overlap, 667x375 included); ATTACK the biggest button (80px sideways); semi-solid buttons; light vibration (toggle); pause on app switch; control size / opacity settings. The landscape rule is unchanged: PAUSE + MAP top-left, pad left, SWAP upper-left, ACTION top-right, ATTACK middle-left, ITEM. Saves untouched.-->
+<style id="sq-up-css">
+@media (pointer:coarse){
+html.srml .srml-b{background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.4),transparent 38%),rgba(12,16,32,.8)}
+html.srml .srml-b.atk{font-size:15px;border-width:4px}
+html.sqop .srml-b:not(.dim),html.sqop #stick{opacity:var(--sqop)!important}
+#sq-gear{position:fixed;z-index:8;width:48px;height:48px;border-radius:50%;display:none;align-items:center;justify-content:center;font:700 22px system-ui,sans-serif;color:#eef2ff;background:rgba(12,16,32,.8);border:3px solid #b7c3e6;touch-action:none;-webkit-user-select:none;user-select:none}
+html[data-touch=title] #sq-gear,html[data-touch=pause] #sq-gear{display:flex}
+#sq-set{position:fixed;inset:0;z-index:80;background:rgba(3,2,10,.88);display:flex;align-items:center;justify-content:center;touch-action:none;font-family:system-ui,sans-serif}
+#sq-set[hidden]{display:none}
+#sq-set .box{background:#10142a;border:2px solid #3a3f55;border-radius:16px;padding:12px 14px;color:#e9eef8;width:min(340px,92vw);max-height:94vh;overflow:auto;box-sizing:border-box}
+#sq-set h3{margin:0 0 6px;font-size:15px;letter-spacing:2px;text-align:center;color:#ffe650}
+#sq-set .r{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}
+#sq-set .r span{font-size:13px;font-weight:700;letter-spacing:1px}
+#sq-set .g{display:flex;gap:6px}
+#sq-set button{min-width:48px;min-height:44px;border-radius:12px;border:2px solid #3a3f55;background:#141a2e;color:#8a90a8;font:800 13px system-ui,sans-serif;transition:transform .08s,box-shadow .08s}
+#sq-set button.sel{color:#fff;background:#2a3456;border-color:#ffe650;box-shadow:0 0 12px 3px rgba(255,230,80,.6);transform:scale(1.08)}
+#sq-set button.x{width:100%;margin-top:8px;color:#fff;border-color:#5cff8a}
+}
+</style>
+<script id="sq-up-js">(function(){
+var R=document.documentElement;
+var S={size:1,op:1,vib:true};try{var o=JSON.parse(localStorage.getItem("sr-controls-v1")||"{}");["size","op","vib"].forEach(function(k){if(k in o)S[k]=o[k];});}catch(e){}
+function save(){try{var o=JSON.parse(localStorage.getItem("sr-controls-v1")||"{}");o.size=S.size;o.op=S.op;o.vib=S.vib;localStorage.setItem("sr-controls-v1",JSON.stringify(o));}catch(e){}}
+function buzz(ms){if(S.vib&&navigator.vibrate){try{navigator.vibrate(ms);}catch(e){}}}
+function pauseNow(){if(R.dataset.touch!=="play")return;var b=document.querySelector('[data-b="map"]');if(!b)return;var f=function(t){b.dispatchEvent(new PointerEvent(t,{bubbles:true,cancelable:true,pointerId:97,pointerType:"touch"}));};f("pointerdown");setTimeout(function(){f("pointerup");},40);}
+document.addEventListener("visibilitychange",function(){if(document.hidden)pauseNow();});window.addEventListener("pagehide",pauseNow);
+if(!R.classList.contains("srml"))return;
+window.__SQK=Math.min(1.1,Math.max(.9,+S.size||1));
+document.addEventListener("pointerdown",function(e){if(e.isTrusted&&e.target.closest&&e.target.closest("[data-b],#stick"))buzz(10);},true);
+var gear=document.createElement("div");gear.id="sq-gear";gear.setAttribute("role","button");gear.setAttribute("aria-label","Control settings");gear.textContent="\u2699";document.body.appendChild(gear);
+var ov=document.createElement("div");ov.id="sq-set";ov.hidden=true;
+ov.innerHTML='<div class="box"><h3>CONTROLS</h3><div class="r"><span>SIZE</span><div class="g" data-k="size"><button data-v="0.9">S</button><button data-v="1">M</button><button data-v="1.1">L</button></div></div><div class="r"><span>OPACITY</span><div class="g" data-k="op"><button data-v="0.55">55%</button><button data-v="0.8">80%</button><button data-v="1">100%</button></div></div><div class="r"><span>VIBRATE</span><div class="g" data-k="vib"><button data-v="true">ON</button><button data-v="false">OFF</button></div></div><button class="x" data-close="1">DONE</button></div>';
+document.body.appendChild(ov);
+function place(){var sat=parseFloat(getComputedStyle(R).getPropertyValue("--sat"))||0,sar=parseFloat(getComputedStyle(R).getPropertyValue("--sar"))||0;gear.style.left=(innerWidth-sar-58)+"px";gear.style.top=(sat+8)+"px";}
+function apply(){window.__SQK=+S.size||1;R.classList.toggle("sqop",+S.op<1);R.style.setProperty("--sqop",S.op);
+ [].forEach.call(ov.querySelectorAll(".g"),function(g){var k=g.dataset.k;[].forEach.call(g.children,function(b){b.classList.toggle("sel",String(S[k])===b.dataset.v);});});
+ if(window.__SRML_LAYOUT)window.__SRML_LAYOUT();place();}
+apply();window.addEventListener("resize",place);
+ov.addEventListener("pointerdown",function(e){e.stopPropagation();});
+ov.addEventListener("pointerup",function(e){e.stopPropagation();var b=e.target.closest&&e.target.closest("button");if(!b){if(e.target===ov)ov.hidden=true;return;}e.preventDefault();
+ if(b.dataset.close){ov.hidden=true;return;}var k=b.parentNode.dataset.k,v=b.dataset.v;S[k]=v==="true"?true:v==="false"?false:+v;save();apply();if(k==="vib"&&S.vib)buzz(15);});
+gear.addEventListener("pointerdown",function(e){e.preventDefault();e.stopPropagation();});
+gear.addEventListener("pointerup",function(e){e.preventDefault();e.stopPropagation();ov.hidden=false;});
+})();</script>
+
+
+<style id="sq-layout-v2">
+#srml-rows{overflow-y:auto!important;-webkit-overflow-scrolling:touch;gap:8px!important;padding-bottom:6px!important;box-sizing:border-box!important}
+#srml-rows button,#srml-rows .srml-row{flex:none!important;min-height:44px!important;margin:0!important}
+#sq-gear{width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important}
+</style>
+
 </body></html>

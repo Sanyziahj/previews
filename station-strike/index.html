@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="icon" href="data:,">
+<html lang="en"><head>
+<meta name="robots" content="noindex"><meta charset="utf-8"><link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Space Riders: Station Strike</title>
 <meta name="description" content="Space Riders: Station Strike - a free retro run-and-gun browser game starring Santt and ROS: Orbital Station, Wild West Desert, Stratosphere Sky City, Andromeda Casino, Fright&#39;s Palace and Earendel, the Pirate Hideaway.">
@@ -324,10 +325,99 @@ gear.addEventListener("pointerleave",function(){gear.classList.remove("on");});
 /* BACK / START / OK only in menus and pause; START reads PAUSE during play */
 var sb=menu.querySelector(".srml-st"),sLbl=sb?sb.textContent:"";var hpPrev=null;
 if(sb&&C.pauseKey&&C.pauseKey!=="start"){var redir=false;["pointerdown","pointerup","pointerleave","pointercancel"].forEach(function(t){sb.addEventListener(t,function(e){if(t==="pointerdown")redir=st().play;if(!redir)return;e.stopImmediatePropagation();e.preventDefault();var pk=q(C.pauseKey);if(t==="pointerdown"){sb.classList.add("on");fire(pk,"pointerdown",96);}else if(sb.classList.contains("on")){sb.classList.remove("on");fire(pk,"pointerup",96);}},true);});}
-function tick(){var s=st(),live=s.play&&!s.paused&&!s.menu;R.classList.toggle("srup-play",live);R.classList.toggle("srup-paused",s.play&&s.paused);
+function tick(){var s=st(),live=s.play&&!s.paused;R.classList.toggle("srup-play",live);R.classList.toggle("srup-paused",s.play&&s.paused);
  if(sb){var t=live?"PAUSE":(s.play&&s.paused?"RESUME":s.play&&s.menu?"PAUSE":sLbl);if(sb.textContent!==t)sb.textContent=t;}
  if(C.hp){var g=G(),h=null;try{h=g&&C.hp(g);}catch(e){}if(typeof h==="number"){if(hpPrev!==null&&h<hpPrev&&live)buzz(25);hpPrev=h;}else hpPrev=null;}}
 tick();setInterval(tick,120);
 })();</script>
+
+
+<style id="srup-layout-v2">
+@media (pointer:coarse){
+  /* High specificity so game CSS (e.g. Dream Strike) can never squish the gear button */
+  html.srup #srml-menu #srup-gear{
+    flex:0 0 48px!important;width:48px!important;min-width:48px!important;max-width:48px!important;
+    min-height:44px!important;font-size:20px!important;box-sizing:border-box!important;
+  }
+  html.srup #srml-menu{gap:10px!important}
+  /* Keep gameplay AND in-game dialogs clean (hide BACK, OK, gear) */
+  html.srup.srup-play #srml-menu .srml-bk,
+  html.srup.srup-play #srml-menu .srml-ok,
+  html.srup.srup-play #srml-menu #srup-gear{display:none!important}
+}
+@media (pointer:coarse) and (orientation:portrait){
+  /* Rebalance portrait: stop pinning canvas to bottom half with 45% dead black void at top */
+  html.srup #wrap{
+    justify-content:space-between!important;
+    padding-top:max(12px,env(safe-area-inset-top,0px))!important;
+    box-sizing:border-box!important;
+  }
+  html.srup #srml-scr{margin-top:auto!important;margin-bottom:auto!important}
+  html.srup #srml-menu{margin-top:10px!important;gap:10px!important}
+  html.srup #srml-menu .srml-b{height:46px!important;min-height:44px!important}
+  html.srup #srml-pad{margin-top:12px!important;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))!important}
+}
+@media (pointer:coarse) and (orientation:landscape){
+  /* Move Settings gear to the OTHER side (top-right, above action buttons) so left stack NEVER covers D-pad */
+  html.srup #srml-menu #srup-gear{
+    position:fixed!important;
+    top:max(6px,env(safe-area-inset-top,0px))!important;
+    right:max(6px,env(safe-area-inset-right,0px))!important;
+    left:auto!important;
+    width:calc(var(--srml-side) - 12px)!important;
+    min-width:44px!important;
+    max-width:none!important;
+    height:44px!important;
+    z-index:8!important;
+  }
+  /* Left-hand mode: gear follows action side (top-left) opposite the D-pad */
+  html.srup.srup-lh #srml-menu #srup-gear{
+    left:max(6px,env(safe-area-inset-left,0px))!important;
+    right:auto!important;
+  }
+  /* Hunter Rider NOTES (.srup-sys): sit neatly on the right side beside/below gear so left stack stays 3 buttons max */
+  html.srup #srml-menu .srup-sys{
+    position:fixed!important;
+    top:max(6px,env(safe-area-inset-top,0px))!important;
+    right:calc(max(6px,env(safe-area-inset-right,0px)) + 50px)!important;
+    left:auto!important;
+    width:calc(var(--srml-side) - 62px)!important;
+    min-width:48px!important;
+    height:44px!important;
+    font-size:11px!important;
+    z-index:8!important;
+  }
+  /* When NOTES exists in #srml-menu, make gear a crisp 44x44 square at top-right so NOTES + gear share row 1! */
+  html.srup #srml-menu:has(.srup-sys) #srup-gear{
+    width:44px!important;
+    min-width:44px!important;
+    max-width:44px!important;
+  }
+  html.srup.srup-play #srml-menu .srup-sys{
+    right:max(6px,env(safe-area-inset-right,0px))!important;
+    width:calc(var(--srml-side) - 12px)!important;
+  }
+  html.srup.srup-lh #srml-menu .srup-sys{
+    left:calc(max(6px,env(safe-area-inset-left,0px)) + 50px)!important;
+    right:auto!important;
+  }
+  html.srup.srup-lh.srup-play #srml-menu .srup-sys{
+    left:max(6px,env(safe-area-inset-left,0px))!important;
+  }
+  /* Cap D-pad / stick size so even at 280-290px height + Large size it NEVER touches BACK/START/OK (y=6..150) */
+  html.srup #srup-rock,html.srup #stick{
+    width:min(calc(var(--srml-side) - 4px),calc(100dvh - 166px))!important;
+    height:min(calc(var(--srml-side) - 4px),calc(100dvh - 166px))!important;
+  }
+  /* Compact right action stack on very short landscape screens (<=330px, e.g. Cosmic Board 4 rows) so it clears top-right gear */
+  @media (max-height:330px){
+    html.srup #srml-act{gap:4px!important}
+    html.srup #srml-act .srup-row{gap:4px!important}
+    html.srup #srml-act .srup-sm .srml-b{height:44px!important}
+    html.srup #srml-act .srup-bg .srml-b{height:48px!important;border-radius:24px!important}
+    html.srup #srml-act .srup-bg .srml-b.srup-pri{height:52px!important;border-radius:26px!important}
+  }
+}
+</style>
 
 </body></html>

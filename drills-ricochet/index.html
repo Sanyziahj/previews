@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
 <meta name="robots" content="noindex">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0e1216">
 <meta name="description" content="Drill's Ricochet. A Space Riders bank-shot arcade. Let's Ride!">
@@ -225,5 +225,24 @@ body.touch:not(.land) #ctlPanel .crow { margin: 4px 0; }
   </aside>
 </div>
 <script src="game.js"></script>
+
+<style id="dr-layout-v2">
+/* Hide in-game touch gutters while title/stage/menu overlay is open so controls never bleed over menu buttons */
+body.touch:has(#overlay.show) #gutterL,
+body.touch:has(#overlay.show) #gutterR{display:none!important}
+body.touch:has(#overlay.show) #app{
+  grid-template-areas:"stage"!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:minmax(0,1fr)!important;
+  align-content:stretch!important;
+}
+#overlay .card{max-height:92dvh!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch}
+#overlay .menu-btn{min-height:44px!important;margin:8px 0!important;padding:10px 12px!important}
+body.touch.land #overlay .menu-btn{min-height:44px!important;margin:8px 0!important;padding:8px 12px!important}
+body.touch.land .stage-grid{gap:8px!important}
+body.touch.land .stage-grid .menu-btn{min-height:44px!important;margin:0!important}
+#overlay .ghost,#btnMuteCard{min-height:44px!important;min-width:88px!important;padding:8px 14px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+</style>
+
 </body>
 </html>
