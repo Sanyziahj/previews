@@ -144,7 +144,7 @@ var SRC = (function () {
   new MutationObserver(function () { if (!prize.hidden) onShow(); }).observe(prize, { attributes: true, attributeFilter: ["hidden"] });
   window.__SR_STAMP = { stamp: stamp, show: onShow };
 })();
-</script><!--KART-PHONE 2026-11-24 (phone controls review): AUTO GAS on touch (on by default, remembered; only once the race is running, so the rocket start still needs a held GAS; BRAKE lets off), DRIFT is the big lowest right-thumb button, BRAKE on the left thumb, 44px pause, upright panel at the bottom, vibration on drift boosts and spins (toggle), pause on app switch, left-handed option. Keyboard and gamepad unchanged.-->
+</script><!--KART-PHONE 2026-11-24 (phone controls review): AUTO GAS on touch (off by default, remembered; only once the race is running, so the rocket start still needs a held GAS; BRAKE lets off), DRIFT is the big lowest right-thumb button, BRAKE on the left thumb, 44px pause, upright panel at the bottom, vibration on drift boosts and spins (toggle), pause on app switch, left-handed option. Keyboard and gamepad unchanged.-->
 <style id="kup-css">
 @media (pointer:coarse){
 body.touch #pad .kup{box-sizing:border-box;border-radius:12px;border:2px solid #3a3f55;background:#141a2e;color:#8a90a8;font:800 12px system-ui,sans-serif;display:flex;align-items:center;justify-content:center;touch-action:none;-webkit-user-select:none;user-select:none;letter-spacing:.5px;transition:transform .08s,box-shadow .08s}
@@ -198,7 +198,7 @@ body.touch #pad #kup-gear{width:72px;height:44px}
 <script id="kup-js">(function(){
 if(!(window.matchMedia&&matchMedia("(pointer:coarse)").matches))return;
 var pad=document.getElementById("pad");if(!pad)return;var B=document.body;
-var S={auto:true,vib:true,lh:false};try{var o=JSON.parse(localStorage.getItem("kart-touch-v1")||"{}");for(var k in o)if(k in S)S[k]=o[k];var c=JSON.parse(localStorage.getItem("sr-controls-v1")||"{}");if("vib" in c&&!("vib" in o))S.vib=c.vib;if("lh" in c&&!("lh" in o))S.lh=c.lh;}catch(e){}
+var S={auto:false,vib:true,lh:false};try{var o=JSON.parse(localStorage.getItem("kart-touch-v1")||"{}");for(var k in o)if(k in S)S[k]=o[k];var c=JSON.parse(localStorage.getItem("sr-controls-v1")||"{}");if("vib" in c&&!("vib" in o))S.vib=c.vib;if("lh" in c&&!("lh" in o))S.lh=c.lh;}catch(e){}
 function save(){try{localStorage.setItem("kart-touch-v1",JSON.stringify(S));}catch(e){}}
 function buzz(ms){if(S.vib&&navigator.vibrate){try{navigator.vibrate(ms);}catch(e){}}}
 function fire(el,t,id){if(el)el.dispatchEvent(new PointerEvent(t,{bubbles:true,cancelable:true,pointerId:id,pointerType:"touch"}));}
