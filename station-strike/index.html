@@ -206,6 +206,9 @@ html.srup #stick{width:calc(150px*var(--srup-k))!important;height:calc(150px*var
 html.srup #srml-menu .srml-b{min-height:44px}
 html.srup #srup-gear{flex:none!important;width:48px!important;min-width:48px!important;max-width:48px!important;font-size:20px!important;border-color:#7a83a8!important}
 html.srup.srup-play #srml-menu .srml-bk,html.srup.srup-play #srml-menu .srml-ok,html.srup.srup-play #srup-gear{display:none!important}
+/* Settings stays off the thumb zones: opposite the rocker, clear of action buttons. Hidden during play; reachable from title and pause. */
+html.srup #srup-gear{position:fixed!important;top:max(8px,env(safe-area-inset-top,0px))!important;right:max(8px,env(safe-area-inset-right,0px))!important;left:auto!important;bottom:auto!important;width:48px!important;min-width:48px!important;max-width:48px!important;height:48px!important;z-index:9!important}
+html.srup.srup-lh #srup-gear{left:max(8px,env(safe-area-inset-left,0px))!important;right:auto!important}
 html.srup.srup-lh #srml-pad{flex-direction:row-reverse}
 html.srup.srup-lh #srml-act,html.srup.srup-lh .srup-row{align-items:flex-start;justify-content:flex-start}
 #srup-set{position:fixed;inset:0;z-index:80;background:rgba(3,2,10,.88);display:flex;align-items:center;justify-content:center;touch-action:none;font-family:system-ui,sans-serif}
@@ -235,7 +238,7 @@ html.srup #srml-pad{margin-top:10px!important;padding-bottom:calc(12px + env(saf
 html.srup #srml-scr{width:min(calc(100vw - 2*var(--srml-side) - 12px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)),calc(100dvh * var(--srml-ar)))!important}
 html.srup #srml-menu{gap:6px!important;top:max(6px,env(safe-area-inset-top,0px))!important;width:var(--srml-side)!important;padding:0 6px!important;box-sizing:border-box!important}
 html.srup #srml-menu .srml-b{height:44px!important;font-size:12px!important}
-html.srup #srup-gear{width:100%!important;max-width:none!important;height:44px!important}
+html.srup #srup-gear{width:48px!important;min-width:48px!important;max-width:48px!important;height:48px!important}
 html.srup #srml-dir{bottom:max(8px,calc(4px + env(safe-area-inset-bottom,0px)))!important;opacity:var(--srup-op,1)}
 html.srup #srml-act{bottom:max(8px,calc(4px + env(safe-area-inset-bottom,0px)))!important;padding:0 3px!important;box-sizing:border-box!important;opacity:var(--srup-op,1);width:var(--srml-side)!important;align-items:stretch!important;gap:6px!important}
 html.srup #srml-act .srup-row{justify-content:center;flex-wrap:wrap;gap:6px}
@@ -322,6 +325,8 @@ ov.addEventListener("pointerup",function(e){var b=e.target.closest&&e.target.clo
 gear.addEventListener("pointerdown",function(e){e.preventDefault();gear.classList.add("on");});
 gear.addEventListener("pointerup",function(e){e.preventDefault();gear.classList.remove("on");ov.hidden=false;});
 gear.addEventListener("pointerleave",function(){gear.classList.remove("on");});
+window.addEventListener("keydown",function(e){if(e.repeat)return;if(e.code==="KeyO"||e.code==="F2"){e.preventDefault();ov.hidden=false;}});
+if(C.gp){var setPrev=false;var setLoop=function(){var pads=navigator.getGamepads?navigator.getGamepads():[];var gp=null;for(var i=0;i<pads.length;i++)if(pads[i]&&pads[i].connected){gp=pads[i];break;}var down=!!(gp&&gp.buttons&&gp.buttons[5]&&gp.buttons[5].pressed);if(down&&!setPrev)ov.hidden=false;setPrev=down;requestAnimationFrame(setLoop);};requestAnimationFrame(setLoop);}
 /* BACK / START / OK only in menus and pause; START reads PAUSE during play */
 var sb=menu.querySelector(".srml-st"),sLbl=sb?sb.textContent:"";var hpPrev=null;
 if(sb&&C.pauseKey&&C.pauseKey!=="start"){var redir=false;["pointerdown","pointerup","pointerleave","pointercancel"].forEach(function(t){sb.addEventListener(t,function(e){if(t==="pointerdown")redir=st().play;if(!redir)return;e.stopImmediatePropagation();e.preventDefault();var pk=q(C.pauseKey);if(t==="pointerdown"){sb.classList.add("on");fire(pk,"pointerdown",96);}else if(sb.classList.contains("on")){sb.classList.remove("on");fire(pk,"pointerup",96);}},true);});}
